@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Database Produk Everbest</title>
+<style>
+body{font-family:Arial;background:#f5f5f5;padding:20px}
+.card{background:white;border-radius:12px;padding:15px;max-width:320px;margin:auto;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
+.card img{width:100%;border-radius:10px}
+.nama{font-weight:bold;font-size:18px;margin-top:10px}
+.harga-coret{color:#999;text-decoration:line-through;font-size:14px}
+.harga{color:#e60023;font-weight:bold;font-size:20px}
+.info{font-size:13px;color:#555;margin-top:5px}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <img src="https://res.cloudinary.com/atj3tcu7/image/upload/v1797674336/5074f8b94c5d35251bc5658e8a021b7f.webp">
+  <div class="nama">Everbest High Heels T-Strap</div>
+  <div class="info">SEPATU EVERBEST | Varian: Kuning, Putih, Pink, Hitam</div>
+  <div class="harga-coret">Rp 950.000</div>
+  <div class="harga">Rp 365.000</div>
+  <div class="info">⭐ 5.0 | 209 Ulasan | 32 Foto Ulasan | Terjual 12 rb+</div>
+  <p style="font-size:14px">Sepatu High Heels Everbest model T-Strap, hak tinggi, bahan glossy premium, nyaman dipakai, tersedia warna Kuning, Putih, Pink, Hitam.</p>
+</div>
+
+<script>
+const database = {
+  "name": "Everbest High Heels T-Strap",
+  "category": "SEPATU EVERBEST",
+  "varian": "Kuning, Putih, Pink, Hitam",
+  "hargaNormal": 950000,
+  "hargaPromo": 365000,
+  "rating": 5.0,
+  "jumlahUlasan": 209,
+  "fotoUlasan": 32,
+  "terjual": "Terjual 12 rb+",
+  "imageUrl": "https://res.cloudinary.com/atj3tcu7/image/upload/v1797674336/5074f8b94c5d35251bc5658e8a021b7f.webp",
+  "description": "Sepatu High Heels Everbest model T-Strap, hak tinggi, bahan glossy premium, nyaman dipakai, tersedia warna Kuning, Putih, Pink, Hitam."
+};
+console.log(database);
+</script>
+
+</body>
+</html>
