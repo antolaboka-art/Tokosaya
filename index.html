@@ -1,0 +1,2466 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVERBEST Official Store - Marketplace</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f3f7;
+            color: #212121;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .tokped-green {
+            background-color: #00AA5B;
+        }
+        .tokped-green-hover:hover {
+            background-color: #00924E;
+        }
+        .tokped-text-green {
+            color: #00AA5B;
+        }
+        .tokped-border-green {
+            border-color: #00AA5B;
+        }
+        .harga-coret {
+            text-decoration: line-through;
+            text-decoration-thickness: 1.5px;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="max-w-md mx-auto bg-[#f0f3f7] min-h-screen pb-20 shadow-lg relative">
+
+    <!-- Top Search Header ala Tokopedia -->
+    <header class="sticky top-0 z-30 bg-white border-b border-gray-200 px-3 py-2.5 flex items-center gap-2.5">
+        <div class="flex-1 flex items-center bg-white border border-gray-300 focus-within:border-[#00AA5B] rounded-lg px-2.5 py-1.5 transition">
+            <i class="fa-solid fa-magnifying-glass text-gray-400 text-xs mr-2"></i>
+            <input type="text" id="search-input" oninput="cariProduk(this.value)"
+                   placeholder="Cari di EVERBEST Official Store..."
+                   class="w-full text-xs text-gray-800 placeholder-gray-400 outline-none bg-transparent">
+            <button id="clear-search" onclick="resetPencarian()" class="hidden text-gray-400 hover:text-gray-600 ml-1">
+                <i class="fa-solid fa-circle-xmark text-xs"></i>
+            </button>
+        </div>
+
+        <button onclick="bukaWishlistModal()" class="relative p-2 text-gray-700 hover:text-[#00AA5B] active:scale-95 transition" title="Wishlist">
+            <i class="fa-regular fa-heart text-lg"></i>
+            <span id="wishlist-badge" class="hidden absolute top-1 right-1 bg-red-500 text-white text-[9px] font-bold w-3.5 h-3.5 rounded-full flex items-center justify-center">0</span>
+        </button>
+
+        <button onclick="bukaKeranjang()" class="relative p-2 text-gray-700 hover:text-[#00AA5B] active:scale-95 transition" title="Keranjang">
+            <i class="fa-solid fa-cart-shopping text-lg"></i>
+            <span id="cart-badge" class="hidden absolute top-0.5 right-0.5 bg-red-600 text-white text-[10px] font-extrabold min-w-[17px] h-[17px] px-1 rounded-full items-center justify-center shadow-xs">
+                0
+            </span>
+        </button>
+    </header>
+
+    <!-- Kartu Profil Toko Official Store -->
+    <section class="bg-white px-3.5 pt-3.5 pb-2 border-b border-gray-200">
+        <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-11 h-11 rounded-full bg-gradient-to-br from-[#064e3b] to-[#00AA5B] flex items-center justify-center text-white font-extrabold text-xs tracking-wider shadow-sm shrink-0 border-2 border-green-100">
+                    EVB
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1">
+                        <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-purple-600 text-white text-[9px] shrink-0" title="Official Store">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+                        <h1 class="text-xs font-extrabold text-gray-900 truncate">EVERBEST Official</h1>
+                    </div>
+                    <div class="flex items-center gap-1 text-[10px] text-gray-500 mt-0.5">
+                        <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#00AA5B]"></span>
+                        <span class="font-semibold tokped-text-green">Online</span>
+                        <span>•</span>
+                        <span class="truncate">Jakarta Selatan</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tombol Kelola Produk (Dilindungi Kunci Admin) -->
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="bukaKelolaProdukModal('TAMBAH')"
+                        class="px-3 py-1.5 rounded-lg tokped-green tokped-green-hover text-white font-bold text-[11px] flex items-center gap-1.5 shadow-2xs active:scale-95 transition" title="Tambah & Kelola Produk (Khusus Admin)">
+                    <i class="fa-solid fa-lock text-[10px]"></i>
+                    <span>Tambah Produk</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Statistik Toko -->
+        <div class="grid grid-cols-3 divide-x divide-gray-200 mt-3 pt-2.5 border-t border-gray-100 text-center">
+            <div>
+                <div class="flex items-center justify-center gap-1 text-xs font-extrabold text-gray-900">
+                    <i class="fa-solid fa-star text-amber-400 text-[11px]"></i>
+                    <span>4.9</span>
+                    <span class="text-[10px] font-normal text-gray-400">(18,4 rb)</span>
+                </div>
+                <p class="text-[10px] text-gray-500 mt-0.5">Rating & Ulasan</p>
+            </div>
+            <div>
+                <p class="text-xs font-extrabold text-gray-900">± 5 menit</p>
+                <p class="text-[10px] text-gray-500 mt-0.5">Pesanan Diproses</p>
+            </div>
+            <div>
+                <p class="text-xs font-extrabold text-gray-900">09:00 - 21:00</p>
+                <p class="text-[10px] text-gray-500 mt-0.5">Jam Operasi Toko</p>
+            </div>
+        </div>
+
+        <!-- Tab Navigasi Toko -->
+        <div class="flex items-center gap-6 mt-3 pt-1">
+            <button onclick="gantiTabToko('produk')" id="tab-produk" class="pb-2 text-xs font-extrabold tokped-text-green border-b-2 tokped-border-green transition">
+                Produk (<span id="jumlah-produk-tab">120</span>)
+            </button>
+            <button onclick="gantiTabToko('promo')" id="tab-promo" class="pb-2 text-xs font-semibold text-gray-500 hover:text-gray-800 border-b-2 border-transparent transition">
+                Flash Sale
+            </button>
+            <button onclick="gantiTabToko('ulasan')" id="tab-ulasan" class="pb-2 text-xs font-semibold text-gray-500 hover:text-gray-800 border-b-2 border-transparent transition">
+                Ulasan Pembeli
+            </button>
+        </div>
+    </section>
+
+    <!-- Konten Utama Tab Produk & Flash Sale -->
+    <div id="section-katalog">
+        <!-- Banner Foto Utama EVERBEST (Cloudinary) -->
+        <section class="bg-white mt-2 px-3.5 py-3 border-y border-gray-200">
+            <div class="rounded-xl overflow-hidden shadow-xs border border-gray-200 bg-[#064e3b]">
+                <img src="https://res.cloudinary.com/atj3tcu7/image/upload/v1797748776/1797706597499.jpg"
+                     alt="EVERBEST - Elegan Setiap Langkah"
+                     onerror="this.src='https://placehold.co/800x450/064e3b/e5d3b3?text=EVERBEST+-+ELEGAN+SETIAP+LANGKAH'"
+                     class="w-full h-auto object-cover block">
+            </div>
+        </section>
+
+        <!-- Banner Klaim Voucher & Promo Toko -->
+        <section class="bg-white mt-2 px-3.5 py-3 border-y border-gray-200">
+            <div class="mb-3 rounded-xl bg-gradient-to-r from-[#ff006e] via-[#ff1e7a] to-[#ff4d94] px-3.5 py-2 text-white flex items-center justify-between shadow-xs">
+                <div class="flex items-center gap-2">
+                    <span class="text-base">🎁</span>
+                    <span class="text-xs font-extrabold tracking-tight">Khusus pengguna baru!</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <span class="text-[10px] text-pink-100 font-medium">Berakhir dalam</span>
+                    <span class="bg-white text-[#ff006e] text-[11px] font-extrabold px-2 py-0.5 rounded-md flex items-center gap-1 shadow-xs">
+                        <i class="fa-regular fa-clock text-[10px]"></i>
+                        <span class="live-countdown-timer">20:34:12</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-0.5">
+                <div class="min-w-[215px] border border-green-200 bg-green-50/50 rounded-lg p-2.5 flex items-center justify-between gap-2 shrink-0">
+                    <div>
+                        <p class="text-xs font-extrabold text-gray-900">Diskon Rp20.000</p>
+                        <p class="text-[10px] text-gray-500">Min. belanja Rp300rb</p>
+                    </div>
+                    <button id="voucher-1" onclick="klaimVoucher(1, 20000)" class="px-2.5 py-1 rounded-md tokped-green text-white text-[11px] font-bold active:scale-95 transition">
+                        Klaim
+                    </button>
+                </div>
+                <div class="min-w-[215px] border border-purple-200 bg-purple-50/50 rounded-lg p-2.5 flex items-center justify-between gap-2 shrink-0">
+                    <div>
+                        <p class="text-xs font-extrabold text-gray-900">Cashback Rp35.000</p>
+                        <p class="text-[10px] text-gray-500">Min. belanja Rp600rb</p>
+                    </div>
+                    <button id="voucher-2" onclick="klaimVoucher(2, 35000)" class="px-2.5 py-1 rounded-md bg-purple-600 text-white text-[11px] font-bold active:scale-95 transition">
+                        Klaim
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bar Filter Kategori & Urutkan Produk -->
+        <section class="bg-white mt-2 px-3.5 py-2.5 border-y border-gray-200 sticky top-[53px] z-20">
+            <div class="flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="filterKategori('SEMUA')" id="btn-filter-semua" class="px-3 py-1 rounded-full bg-green-50 border tokped-border-green tokped-text-green text-[11px] font-bold transition">
+                        Semua
+                    </button>
+                    <button onclick="filterKategori('TAS EVERBEST')" id="btn-filter-tas" class="px-3 py-1 rounded-full bg-white border border-gray-300 text-gray-600 text-[11px] font-semibold transition">
+                        Tas Everbest
+                    </button>
+                    <button onclick="filterKategori('SEPATU EVERBEST')" id="btn-filter-sepatu" class="px-3 py-1 rounded-full bg-white border border-gray-300 text-gray-600 text-[11px] font-semibold transition">
+                        Sepatu
+                    </button>
+                    <button onclick="filterKategori('IKAT PINGGANG')" id="btn-filter-belt" class="px-3 py-1 rounded-full bg-white border border-gray-300 text-gray-600 text-[11px] font-semibold transition">
+                        Ikat Pinggang
+                    </button>
+                    <button onclick="filterKategori('SANDAL EVERBEST')" id="btn-filter-sandal" class="px-3 py-1 rounded-full bg-white border border-gray-300 text-gray-600 text-[11px] font-semibold transition">
+                        Sandal
+                    </button>
+                    <button onclick="filterKategori('PROMO')" id="btn-filter-promo" class="px-3 py-1 rounded-full bg-white border border-gray-300 text-gray-600 text-[11px] font-semibold transition flex items-center gap-1">
+                        <i class="fa-solid fa-bolt text-amber-500 text-[10px]"></i>
+                        <span>Promo</span>
+                    </button>
+                </div>
+
+                <select id="sort-select" onchange="urutkanProduk(this.value)" class="bg-gray-50 border border-gray-300 rounded-full px-2.5 py-1 text-[11px] font-semibold text-gray-700 outline-none shrink-0">
+                    <option value="terlaris">Terlaris</option>
+                    <option value="termurah">Harga Terendah</option>
+                    <option value="termahal">Harga Tertinggi</option>
+                    <option value="diskon">Diskon Terbesar</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Grid Katalog Produk 2 Kolom -->
+        <main id="product-grid" class="p-2.5 grid grid-cols-2 gap-2.5"></main>
+    </div>
+
+    <!-- Section Ulasan Pembeli -->
+    <section id="section-ulasan" class="hidden bg-white mt-2 p-4 border-y border-gray-200 space-y-4">
+        <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+            <div>
+                <div class="flex items-center gap-1.5">
+                    <i class="fa-solid fa-star text-amber-400 text-xl"></i>
+                    <span class="text-2xl font-extrabold text-gray-900">4.9</span>
+                    <span class="text-xs text-gray-400">/ 5.0</span>
+                </div>
+                <p class="text-xs text-gray-500 mt-0.5">98% pembeli merasa puas • <span class="tokped-text-green font-semibold">Live Update</span></p>
+            </div>
+            <span id="ulasan-toko-total-badge" class="px-2.5 py-1 rounded-full bg-green-50 tokped-text-green text-[11px] font-bold">18.420 Ulasan</span>
+        </div>
+
+        <div id="ulasan-toko-list" class="space-y-3 divide-y divide-gray-100"></div>
+    </section>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white border-t border-gray-200 px-2 py-1.5 flex items-center justify-around z-30">
+        <button onclick="gantiTabToko('produk'); window.scrollTo({top:0, behavior:'smooth'})" class="flex flex-col items-center gap-0.5 tokped-text-green px-3 py-1">
+            <i class="fa-solid fa-store text-base"></i>
+            <span class="text-[10px] font-bold">Toko</span>
+        </button>
+        <button onclick="gantiTabToko('promo')" class="flex flex-col items-center gap-0.5 text-gray-500 hover:text-[#00AA5B] px-3 py-1">
+            <i class="fa-solid fa-bolt text-base"></i>
+            <span class="text-[10px] font-semibold">Promo</span>
+        </button>
+        <button onclick="bukaKeranjang()" class="relative flex flex-col items-center gap-0.5 text-gray-500 hover:text-[#00AA5B] px-3 py-1">
+            <i class="fa-solid fa-cart-shopping text-base"></i>
+            <span class="text-[10px] font-semibold">Keranjang</span>
+        </button>
+        <a href="https://wa.me/6285821931604?text=Halo%20Admin%20EVERBEST,%20saya%20mau%20tanya%20pesanan" target="_blank" class="flex flex-col items-center gap-0.5 text-gray-500 hover:text-[#00AA5B] px-3 py-1">
+            <i class="fa-brands fa-whatsapp text-base"></i>
+            <span class="text-[10px] font-semibold">Chat Admin</span>
+        </a>
+    </nav>
+
+    <!-- Toast Notifikasi Interaktif -->
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[70] bg-gray-900/95 text-white text-xs font-semibold px-4 py-2.5 rounded-lg shadow-lg opacity-0 pointer-events-none transition duration-300 flex items-center gap-2 whitespace-nowrap">
+        <i class="fa-solid fa-circle-check text-[#00AA5B]"></i>
+        <span id="toast-message">Notifikasi</span>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 1: DETAIL PRODUK FULL SCREEN                        -->
+    <!-- ========================================================= -->
+    <div id="detail-modal" class="fixed inset-0 z-50 bg-white hidden flex-col max-w-md mx-auto overflow-y-auto">
+        <div class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-gray-200 px-3 py-2.5 flex items-center justify-between">
+            <button onclick="tutupDetailModal()" class="flex items-center gap-2 text-gray-800 hover:text-[#00AA5B] font-bold text-xs py-1.5 px-2 rounded-lg active:scale-95 transition">
+                <i class="fa-solid fa-arrow-left text-sm"></i>
+                <span>Kembali</span>
+            </button>
+            <span class="text-xs font-extrabold text-gray-800">Detail Produk</span>
+            <button onclick="tutupDetailModal(); bukaKeranjang();" class="relative w-9 h-9 rounded-lg hover:bg-gray-100 flex items-center justify-center text-gray-800 active:scale-95 transition">
+                <i class="fa-solid fa-cart-shopping text-base"></i>
+                <span id="detail-cart-badge" class="hidden absolute top-0 right-0 bg-red-600 text-white text-[9px] font-bold min-w-[16px] h-[16px] px-1 rounded-full items-center justify-center">0</span>
+            </button>
+        </div>
+
+        <div class="flex-1 pb-24 bg-[#f0f3f7]">
+            <div class="relative w-full aspect-square bg-white">
+                <img id="detail-img" src="" alt="Preview Produk" class="w-full h-full object-cover">
+                <span id="detail-badge" class="absolute top-3 left-3 bg-red-600 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-md shadow-sm">
+                    DISKON
+                </span>
+
+                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-r from-[#ff006e] via-[#ff1777] to-[#ff4791] px-3.5 py-2 text-white flex items-center justify-between shadow-md">
+                    <div class="flex items-center gap-2">
+                        <span class="text-base drop-shadow-xs">🎁</span>
+                        <span class="text-xs font-extrabold tracking-tight">Khusus pengguna baru!</span>
+                    </div>
+                    <div class="flex flex-col items-end">
+                        <span class="text-[9px] text-pink-100 font-semibold leading-none mb-1">Berakhir dalam</span>
+                        <span class="bg-white text-[#ff006e] text-[11px] font-extrabold px-2 py-0.5 rounded-md flex items-center gap-1 shadow-xs leading-none">
+                            <i class="fa-regular fa-clock text-[10px]"></i>
+                            <span class="live-countdown-timer">20:34:12</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-3.5 border-b border-gray-200">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <div class="flex items-center gap-1 text-[#e11d48]">
+                        <span id="detail-harga-promo" class="text-2xl font-extrabold tracking-tight"></span>
+                        <i class="fa-solid fa-ticket text-sm"></i>
+                    </div>
+                    <span id="detail-harga-real" class="text-sm font-medium text-gray-400 harga-coret"></span>
+                    <span id="detail-diskon-tag" class="bg-pink-50 border border-pink-200 text-[#e11d48] text-[11px] font-bold px-1.5 py-0.5 rounded"></span>
+                </div>
+
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar mt-2.5 pb-0.5">
+                    <span class="bg-pink-50 border border-pink-200 text-[#e11d48] text-[11px] font-semibold px-2.5 py-1 rounded-md whitespace-nowrap">
+                        Diskon pengguna baru 99% (25rb)
+                    </span>
+                    <span class="bg-pink-50 border border-pink-200 text-[#e11d48] text-[11px] font-semibold px-2.5 py-1 rounded-md whitespace-nowrap flex items-center gap-1">
+                        <span>Belanja Rp300rb, diskon Rp20rb</span>
+                        <i class="fa-solid fa-chevron-right text-[9px]"></i>
+                    </span>
+                </div>
+
+                <div class="flex items-start justify-between gap-2 mt-2.5">
+                    <h3 class="text-[15px] font-semibold text-gray-900 leading-snug">
+                        <span class="inline-flex items-center gap-1 bg-[#00AA5B] text-white text-[10px] font-bold px-1.5 py-0.5 rounded align-middle mr-1">
+                            <i class="fa-solid fa-crown text-[9px]"></i> Power Shop
+                        </span>
+                        <span id="detail-nama" class="align-middle"></span>
+                    </h3>
+                    <button onclick="if(produkDetailAktif) toggleWishlist(produkDetailAktif.id)" class="text-gray-700 hover:text-red-500 p-1 shrink-0 active:scale-90 transition">
+                        <i class="fa-regular fa-heart text-lg"></i>
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-1.5 mt-2 text-xs text-gray-600 flex-wrap">
+                    <i class="fa-solid fa-star text-amber-400 text-xs"></i>
+                    <span id="detail-rating" class="font-bold text-gray-900"></span>
+                    <span id="detail-jumlah-ulasan" class="text-gray-400">(209)</span>
+                    <span class="text-gray-300">•</span>
+                    <span id="detail-foto-ulasan" class="text-gray-700 font-medium">32 foto ulasan</span>
+                    <span class="text-gray-300">•</span>
+                    <span id="detail-terjual" class="text-gray-600"></span>
+                </div>
+
+                <div class="mt-3 pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
+                    <div class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-truck-fast text-[#00AA5B] text-sm mt-0.5"></i>
+                        <div class="text-xs leading-relaxed">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="bg-green-100 tokped-text-green font-extrabold text-[10px] px-1.5 py-0.5 rounded italic">GRATIS ONGKIR</span>
+                                <span class="text-gray-800 font-medium">(Rp0 <span class="text-gray-400 harga-coret">Rp22.000</span>) Pengiriman standar</span>
+                            </div>
+                            <p class="text-gray-500 text-[11px] mt-0.5">Tiba 2 - 4 Hari Kerja</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-400 text-xs shrink-0"></i>
+                </div>
+
+                <div class="mt-2.5 pt-2.5 border-t border-gray-100 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 text-xs text-gray-700 truncate">
+                        <i class="fa-solid fa-shield-halved text-[#00AA5B] text-sm shrink-0"></i>
+                        <span class="truncate">Gratis pengembalian • Pengembalian 6 hari • 100% Original</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-400 text-xs shrink-0"></i>
+                </div>
+            </div>
+
+            <div class="bg-white mt-2 p-3.5 border-y border-gray-200">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-extrabold text-gray-900">Pilih Varian: <span id="varian-terpilih-label" class="tokped-text-green">Hitam</span></span>
+                    <span class="text-[11px] text-gray-400">Stok tersedia</span>
+                </div>
+                <div id="detail-varian-list" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="bg-white mt-2 p-3.5 border-y border-gray-200">
+                <h4 class="text-xs font-extrabold text-gray-900 mb-2">Detail & Deskripsi Produk</h4>
+                <div class="grid grid-cols-2 gap-y-1.5 text-xs pb-2.5">
+                    <span class="text-gray-500">Kondisi</span>
+                    <span class="font-semibold text-gray-800">Baru (Original Box)</span>
+                    <span class="text-gray-500">Kategori</span>
+                    <span id="detail-kategori" class="font-semibold tokped-text-green"></span>
+                    <span class="text-gray-500">Etalase</span>
+                    <span class="font-semibold text-gray-800">Promo Official Store</span>
+                </div>
+                <p id="detail-deskripsi" class="text-xs text-gray-600 leading-relaxed mb-3"></p>
+
+                <div class="pt-3 border-t border-gray-100">
+                    <p class="text-xs font-extrabold text-gray-900 mb-2">Tulis Ulasan Barang Sampai:</p>
+                    <div class="flex gap-2">
+                        <input type="text" id="input-komentar-baru" placeholder="Bagikan pengalaman barang sampai..."
+                               class="flex-1 bg-white border border-gray-300 focus:border-[#00AA5B] rounded-lg px-3 py-2 text-xs outline-none">
+                        <button onclick="kirimKomentarProduk()" class="px-4 py-2 rounded-lg tokped-green tokped-green-hover text-white text-xs font-bold active:scale-95 transition shrink-0">
+                            Kirim
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white mt-2 p-3.5 border-y border-gray-200">
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <h4 class="text-sm font-extrabold text-gray-900">Ulasan Pembeli (Barang Sampai)</h4>
+                        <div class="flex items-center gap-1.5 mt-0.5">
+                            <i class="fa-solid fa-star text-amber-400 text-xs"></i>
+                            <span id="detail-review-score" class="text-xs font-extrabold text-gray-900">5.0</span>
+                            <span class="text-[11px] text-gray-400">/ 5.0</span>
+                            <span class="text-[10px] bg-green-50 tokped-text-green font-bold px-1.5 py-0.5 rounded">100% Real Pict</span>
+                        </div>
+                    </div>
+                    <button onclick="tutupDetailModal(); gantiTabToko('ulasan'); window.scrollTo({top:0, behavior:'smooth'});" class="text-xs font-bold tokped-text-green hover:underline active:scale-95 transition">
+                        Lihat Semua
+                    </button>
+                </div>
+
+                <div id="detail-komentar-list" class="space-y-3 divide-y divide-gray-100"></div>
+            </div>
+
+            <div class="bg-white mt-2 p-3.5 border-y border-gray-200">
+                <div class="flex items-center justify-between mb-2.5">
+                    <h4 class="text-xs font-extrabold text-gray-900">Foto Produk Pilihan Lainnya</h4>
+                    <button onclick="tutupDetailModal()" class="text-[11px] font-bold tokped-text-green">Lihat Semua</button>
+                </div>
+                <div id="detail-rekomendasi-grid" class="grid grid-cols-2 gap-2.5"></div>
+            </div>
+        </div>
+
+        <div class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white border-t border-gray-200 p-2.5 px-3 flex items-center gap-2 z-30">
+            <a id="detail-btn-wa" href="#" target="_blank" class="w-10 h-10 rounded-lg border border-gray-300 flex items-center justify-center text-gray-700 hover:bg-gray-50 shrink-0">
+                <i class="fa-regular fa-comment-dots text-base"></i>
+            </a>
+            <button id="detail-btn-beli-langsung" class="flex-1 py-2.5 px-3 rounded-lg border tokped-border-green tokped-text-green hover:bg-green-50 font-bold text-xs active:scale-95 transition">
+                Beli Langsung
+            </button>
+            <button id="detail-btn-keranjang" class="flex-1 py-2.5 px-3 rounded-lg tokped-green tokped-green-hover text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-xs active:scale-95 transition">
+                <i class="fa-solid fa-plus"></i>
+                <span>Keranjang</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 2: KERANJANG BELANJA FULL SCREEN                    -->
+    <!-- ========================================================= -->
+    <div id="cart-modal" class="fixed inset-0 z-50 bg-[#f0f3f7] hidden flex-col max-w-md mx-auto">
+        <div class="sticky top-0 z-20 bg-white border-b border-gray-200 px-3.5 py-3 flex items-center justify-between">
+            <button onclick="tutupKeranjang()" class="flex items-center gap-2 text-gray-800 hover:text-[#00AA5B] font-bold text-xs py-1 px-1.5 -ml-1.5 rounded-lg active:scale-95 transition">
+                <i class="fa-solid fa-arrow-left text-sm"></i>
+                <span>Kembali</span>
+            </button>
+            <span class="text-sm font-extrabold text-gray-900">Keranjang</span>
+            <button onclick="kosongkanKeranjang()" class="text-xs font-bold text-red-500 hover:text-red-600 px-1.5 py-1">
+                Hapus
+            </button>
+        </div>
+
+        <div id="cart-items" class="flex-1 overflow-y-auto p-3 space-y-2.5"></div>
+
+        <div class="border-t border-gray-200 bg-white p-3.5 shadow-[0_-4px_15px_rgba(0,0,0,0.05)]">
+            <div id="cart-voucher-info" class="hidden mb-2.5 bg-green-50 border border-green-200 rounded-lg px-3 py-1.5 flex items-center justify-between text-xs">
+                <span class="tokped-text-green font-bold"><i class="fa-solid fa-ticket mr-1"></i> Voucher Promo Aktif</span>
+                <span id="cart-voucher-nominal" class="font-extrabold tokped-text-green">-Rp0</span>
+            </div>
+
+            <div class="flex items-center justify-between">
+                <div>
+                    <span class="text-[11px] text-gray-500 block">Total Harga</span>
+                    <span id="cart-total" class="text-lg font-extrabold text-gray-900">Rp0</span>
+                    <span id="cart-total-hemat" class="block text-[10px] font-bold tokped-text-green"></span>
+                </div>
+                <button onclick="bukaCheckout()" class="px-6 py-3 rounded-lg tokped-green tokped-green-hover text-white font-bold text-sm shadow-xs active:scale-95 transition">
+                    Beli (<span id="cart-checkout-count">0</span>)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 3: HALAMAN CHECKOUT / PENGIRIMAN FULL SCREEN        -->
+    <!-- ========================================================= -->
+    <div id="checkout-modal" class="fixed inset-0 z-[55] bg-[#f0f3f7] hidden flex-col max-w-md mx-auto">
+        <div class="sticky top-0 z-20 bg-white border-b border-gray-200 px-3.5 py-3 flex items-center justify-between">
+            <button onclick="tutupCheckout()" class="flex items-center gap-2 text-gray-800 hover:text-[#00AA5B] font-bold text-xs py-1 px-1.5 -ml-1.5 rounded-lg">
+                <i class="fa-solid fa-arrow-left text-sm"></i>
+                <span>Kembali</span>
+            </button>
+            <span class="text-sm font-extrabold text-gray-900">Pengiriman & Pembayaran</span>
+            <div class="w-12"></div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-3 space-y-2.5">
+            <div class="bg-white rounded-xl p-3.5 border border-gray-200">
+                <h4 class="text-xs font-extrabold text-gray-900 mb-2.5 flex items-center gap-1.5">
+                    <i class="fa-solid fa-location-dot tokped-text-green"></i>
+                    <span>Alamat Pengiriman</span>
+                </h4>
+                <div class="space-y-2">
+                    <input type="text" id="input-nama" placeholder="Nama Lengkap Penerima" class="w-full border border-gray-300 focus:border-[#00AA5B] rounded-lg px-3 py-2 text-xs outline-none">
+                    <input type="tel" id="input-hp" placeholder="Nomor WhatsApp Aktif (Contoh: 0812...)" class="w-full border border-gray-300 focus:border-[#00AA5B] rounded-lg px-3 py-2 text-xs outline-none">
+                    <textarea id="input-alamat" rows="2" placeholder="Alamat Lengkap (Jalan, No Rumah, Kecamatan, Kota)" class="w-full border border-gray-300 focus:border-[#00AA5B] rounded-lg px-3 py-2 text-xs outline-none"></textarea>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl p-3.5 border border-gray-200">
+                <h4 class="text-xs font-extrabold text-gray-900 mb-2">Pilih Pengiriman</h4>
+                <select id="select-kurir" onchange="hitungTotalCheckout()" class="w-full border border-gray-300 focus:border-[#00AA5B] rounded-lg px-3 py-2 text-xs font-semibold text-gray-800 outline-none">
+                    <option value="0">Bebas Ongkir (Estimasi 2-3 Hari) - Rp0</option>
+                    <option value="15000">Reguler J&T / JNE (Estimasi 1-2 Hari) - Rp15.000</option>
+                    <option value="25000">Instant / Same Day - Rp25.000</option>
+                </select>
+            </div>
+
+            <div class="bg-white rounded-xl p-3.5 border border-gray-200">
+                <h4 class="text-xs font-extrabold text-gray-900 mb-2">Metode Pembayaran</h4>
+                <select id="select-pembayaran" class="w-full border border-gray-300 focus:border-[#00AA5B] rounded-lg px-3 py-2 text-xs font-semibold text-gray-800 outline-none">
+                    <option value="Transfer Bank (BCA / Mandiri / BRI)">Transfer Bank (BCA / Mandiri / BRI)</option>
+                    <option value="QRIS / E-Wallet (GoPay / OVO / DANA)">QRIS / E-Wallet (GoPay / OVO / DANA)</option>
+                    <option value="COD (Bayar di Tempat)">COD (Bayar di Tempat)</option>
+                </select>
+            </div>
+
+            <div class="bg-white rounded-xl p-3.5 border border-gray-200 space-y-1.5 text-xs">
+                <h4 class="font-extrabold text-gray-900 mb-2">Ringkasan Belanja</h4>
+                <div class="flex justify-between text-gray-600">
+                    <span>Total Harga Barang</span>
+                    <span id="co-subtotal" class="font-semibold">Rp0</span>
+                </div>
+                <div class="flex justify-between text-gray-600">
+                    <span>Total Ongkos Kirim</span>
+                    <span id="co-ongkir" class="font-semibold">Rp0</span>
+                </div>
+                <div class="flex justify-between tokped-text-green">
+                    <span>Diskon Voucher Toko</span>
+                    <span id="co-diskon" class="font-bold">-Rp0</span>
+                </div>
+                <div class="border-t border-gray-100 pt-2 mt-2 flex justify-between text-sm font-extrabold text-gray-900">
+                    <span>Total Tagihan</span>
+                    <span id="co-grandtotal" class="tokped-text-green">Rp0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white border-t border-gray-200 p-3.5">
+            <button onclick="prosesPesananWA()" class="w-full py-3 rounded-lg tokped-green tokped-green-hover text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm active:scale-95 transition">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>Buat Pesanan & Konfirmasi Admin</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 4: KELOLA PRODUK (TAMBAH & EDIT PRODUK TOKO)        -->
+    <!-- ========================================================= -->
+    <div id="manage-product-modal" class="fixed inset-0 z-[60] bg-[#f0f3f7] hidden flex-col max-w-md mx-auto">
+        <div class="sticky top-0 z-20 bg-white border-b border-gray-200 px-3.5 py-3 flex items-center justify-between">
+            <button onclick="tutupKelolaProdukModal()" class="flex items-center gap-2 text-gray-800 hover:text-[#00AA5B] font-bold text-xs py-1 px-1.5 -ml-1.5 rounded-lg active:scale-95 transition">
+                <i class="fa-solid fa-arrow-left text-sm"></i>
+                <span>Kembali</span>
+            </button>
+            <span class="text-sm font-extrabold text-gray-900">Kelola Produk Toko</span>
+            <div class="flex items-center gap-2">
+                <button onclick="resetDataProdukPermanen()" class="text-[11px] font-bold text-gray-500 hover:text-gray-800 px-1 py-1" title="Kembalikan Katalog Awal">
+                    Reset
+                </button>
+                <button onclick="kunciAdminUlang()" class="text-[11px] font-bold text-red-500 hover:underline px-1 py-1" title="Kunci Kembali Akses Admin">
+                    <i class="fa-solid fa-lock"></i> Kunci
+                </button>
+                <button onclick="resetFormProduk()" class="text-xs font-bold tokped-text-green hover:underline px-1 py-1">
+                    + Baru
+                </button>
+            </div>
+        </div>
+
+        <div id="manage-scroll-area" class="flex-1 overflow-y-auto p-3 space-y-3">
+            <!-- Form Tambah / Edit Produk -->
+            <div id="manage-form-card" class="bg-white rounded-xl p-3.5 border border-gray-200 space-y-2.5 shadow-2xs transition-all duration-300">
+                <div class="flex items-center justify-between">
+                    <h4 id="form-produk-title" class="text-xs font-extrabold text-gray-900 flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-plus tokped-text-green"></i>
+                        <span>Tambah Produk Baru</span>
+                    </h4>
+                    <span id="edit-mode-badge" class="hidden text-[10px] font-bold bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">
+                        Mode Edit
+                    </span>
+                </div>
+
+                <input type="hidden" id="manage-id" value="">
+
+                <div>
+                    <label class="block text-[11px] font-semibold text-gray-600 mb-1">Nama Produk *</label>
+                    <input type="text" id="manage-nama" placeholder="Contoh: Everbest Signature Tote Bag"
+                           class="w-full border border-gray-300 focus:border-[#00AA5B] rounded-lg px-3 py-2 text-xs outline-none">
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Kategori *</label>
+                        <select id="manage-kategori" class="w-full border border-gray-300 focus:border-[#00AA5B] rounded-lg px-2.5 py-2 text-xs font-semibold text-gray-800 outline-none bg-white">
+                            <option value="TAS EVERBEST">TAS EVERBEST</option>
+                            <option value="SEPATU EVERBEST">SEPATU EVERBEST</option>
+                            <option value="IKAT PINGGANG">IKAT PINGGANG</option>
+                            <option value="SANDAL EVERBEST">SANDAL EVERBEST</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Varian (pisah koma)</label>
+                        <input type="text" id="manage-varian" value="Original, Hitam, Cream" placeholder="Hitam, Cream, Latte"
+                               class="w-full border border-gray-300 focus:border-[#00AA5B] rounded-lg px-2.5 py-2 text-xs outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Harga Normal (Coret) *</label>
+                        <input type="number" id="manage-harga-real" placeholder="950000"
+                               class="w-full border border-gray-300 focus:border-[#00AA5B] rounded-lg px-3 py-2 text-xs outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Harga Promo Jual *</label>
+                        <input type="number" id="manage-harga-promo" placeholder="365000"
+                               class="w-full border border-gray-300 focus:border-[#00AA5B] rounded-lg px-3 py-2 text-xs outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Rating Bintang</label>
+                        <input type="text" id="manage-rating" placeholder="5.0" value="5.0"
+                               class="w-full border border-gray-300 focus:border-[#00AA5B] rounded-lg px-2.5 py-2 text-xs outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Jumlah Ulasan</label>
+                        <input type="number" id="manage-jumlah-ulasan" placeholder="209" value="209"
+                               class="w-full border border-gray-300 focus:border-[#00AA5B] rounded-lg px-2.5 py-2 text-xs outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Foto Ulasan</label>
+                        <input type="number" id="manage-foto-ulasan" placeholder="32" value="32"
+                               class="w-full border border-gray-300 focus:border-[#00AA5B] rounded-lg px-2.5 py-2 text-xs outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Teks Terjual</label>
+                        <input type="text" id="manage-terjual" placeholder="Terjual 12 rb+" value="Terjual 12 rb+"
+                               class="w-full border border-gray-300 focus:border-[#00AA5B] rounded-lg px-2.5 py-2 text-xs outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-semibold text-gray-600 mb-1">Link URL Foto Produk (Cloudinary / HTTPS) *</label>
+                    <input type="url" id="manage-gambar" oninput="previewGambarManage(this.value)" placeholder="https://res.cloudinary.com/..."
+                           class="w-full border border-gray-300 focus:border-[#00AA5B] rounded-lg px-3 py-2 text-xs outline-none">
+                    <div id="manage-preview-box" class="hidden mt-2 flex items-center gap-2.5 bg-gray-50 p-2 rounded-lg border border-gray-200">
+                        <img id="manage-preview-img" src="" alt="Preview" class="w-12 h-12 rounded-md object-cover bg-white border border-gray-200">
+                        <span class="text-[11px] text-gray-500">Pratinjau foto produk</span>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-semibold text-gray-600 mb-1">Deskripsi Produk</label>
+                    <textarea id="manage-deskripsi" rows="2" placeholder="Deskripsi bahan, ukuran, kelengkapan box & dustbag..."
+                              class="w-full border border-gray-300 focus:border-[#00AA5B] rounded-lg px-3 py-2 text-xs outline-none"></textarea>
+                </div>
+
+                <div class="flex gap-2 pt-1">
+                    <button id="btn-batal-edit" onclick="resetFormProduk()" class="hidden px-3.5 py-2.5 rounded-lg border border-gray-300 text-gray-700 font-bold text-xs active:scale-95 transition">
+                        Batal
+                    </button>
+                    <button onclick="simpanProdukKelola()" class="flex-1 py-2.5 rounded-lg tokped-green tokped-green-hover text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-xs active:scale-95 transition">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        <span id="btn-simpan-produk-text">Simpan Produk Baru</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Daftar Produk untuk Diedit / Dihapus -->
+            <div class="bg-white rounded-xl p-3.5 border border-gray-200 space-y-2.5 shadow-2xs">
+                <div class="flex items-center justify-between">
+                    <h4 class="text-xs font-extrabold text-gray-900">Pilih Produk untuk Diedit (<span id="manage-total-count">120</span>)</h4>
+                </div>
+                <input type="text" id="manage-search" oninput="renderDaftarKelolaProduk(this.value)" placeholder="Cari nama produk yang ingin diedit..."
+                       class="w-full border border-gray-300 focus:border-[#00AA5B] rounded-lg px-3 py-2 text-xs outline-none">
+                <div id="manage-product-list" class="divide-y divide-gray-100 max-h-[340px] overflow-y-auto"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 5: KUNCI PIN ADMIN (KEAMANAN KELOLA PRODUK)         -->
+    <!-- ========================================================= -->
+    <div id="admin-pin-modal" class="fixed inset-0 z-[65] bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4 max-w-md mx-auto">
+        <div class="bg-white w-full max-w-xs rounded-2xl p-5 shadow-xl border border-gray-100 text-center space-y-3.5">
+            <div class="w-12 h-12 rounded-full bg-green-50 tokped-text-green flex items-center justify-center mx-auto border border-green-100">
+                <i class="fa-solid fa-shield-halved text-xl"></i>
+            </div>
+            <div>
+                <h4 class="text-sm font-extrabold text-gray-900">Akses Khusus Admin</h4>
+                <p class="text-[11px] text-gray-500 mt-1">Masukkan PIN Admin untuk membuka menu Tambah & Edit Produk.</p>
+            </div>
+
+            <div>
+                <input type="password" id="admin-pin-input" maxlength="6" inputmode="numeric"
+                       onkeydown="if(event.key === 'Enter') verifikasiPinAdmin()"
+                       placeholder="••••••"
+                       class="w-full text-center tracking-[0.4em] font-extrabold text-base border border-gray-300 focus:border-[#00AA5B] rounded-xl px-3 py-2.5 outline-none">
+                <p id="admin-pin-error" class="hidden text-[11px] text-red-500 font-semibold mt-1.5">PIN Admin salah! Silakan coba lagi.</p>
+            </div>
+
+            <div class="flex gap-2 pt-1">
+                <button onclick="tutupPinAdminModal()" class="flex-1 py-2.5 rounded-xl border border-gray-300 text-gray-700 font-bold text-xs active:scale-95 transition">
+                    Batal
+                </button>
+                <button onclick="verifikasiPinAdmin()" class="flex-1 py-2.5 rounded-xl tokped-green tokped-green-hover text-white font-bold text-xs shadow-xs active:scale-95 transition">
+                    Buka Kunci
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Lengkap Produk Official Store (120 Produk)
+        const produkList = [
+            {
+                id: 1,
+                kategori: "TAS EVERBEST",
+                nama: "Everbest Lizard Doctor Bag Original",
+                kota: "Jakarta Selatan",
+                hargaReal: 899000,
+                hargaPromo: 350000,
+                rating: "5.0",
+                terjualNum: 9100,
+                terjual: "Terjual 9,1 rb",
+                varian: ["Hitam", "Cream", "Putih"],
+                deskripsi: "Tas tangan elegan motif kulit lizard premium dengan aksen gesper emas khas Everbest. Lengkap dengan tali panjang yang bisa dilepas-pasang serta dustbag original.",
+                gambar: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=500&q=80",
+                wishlist: false
+            },
+            {
+                id: 2,
+                kategori: "TAS EVERBEST",
+                nama: "Everbest Dual-Handle Bucket Bag",
+                kota: "Jakarta Selatan",
+                hargaReal: 799000,
+                hargaPromo: 350000,
+                rating: "5.0",
+                terjualNum: 8400,
+                terjual: "Terjual 8,4 rb",
+                varian: ["Nude Pink", "Mint Blue", "Navy"],
+                deskripsi: "Tas model bucket serut modern dengan detail rantai emas di bagian depan. Muat banyak barang untuk aktivitas harian maupun acara santai.",
+                gambar: "https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=500&q=80",
+                wishlist: false
+            },
+            {
+                id: 3,
+                kategori: "SEPATU EVERBEST",
+                nama: "Everbest Monogram Casual Sneakers",
+                kota: "Jakarta Selatan",
+                hargaReal: 750000,
+                hargaPromo: 300000,
+                rating: "4.9",
+                terjualNum: 7600,
+                terjual: "Terjual 7,6 rb",
+                varian: ["Size 39", "Size 40", "Size 41", "Size 42"],
+                deskripsi: "Sepatu sneakers kasual ringan dengan sol empuk anti-slip dan aksen logo khas Everbest. Nyaman dipakai jalan seharian.",
+                gambar: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80",
+                wishlist: false
+            },
+            {
+                id: 4,
+                kategori: "TAS EVERBEST",
+                nama: "Everbest Chain Hobo Sling Bag",
+                kota: "Jakarta Selatan",
+                hargaReal: 850000,
+                hargaPromo: 350000,
+                rating: "5.0",
+                terjualNum: 10500,
+                terjual: "Terjual 10 rb+",
+                varian: ["Beige Monogram", "Midnight Blue"],
+                deskripsi: "Sling bag bertekstur monogram klasik dengan kombinasi tali kulit dan rantai yang mewah. Cocok dipadukan dengan berbagai outfit.",
+                gambar: "https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&w=500&q=80",
+                wishlist: false
+            },
+            {
+                id: 5,
+                kategori: "TAS EVERBEST",
+                nama: "Everbest Quilted Tote Bag Charm",
+                kota: "Jakarta Selatan",
+                hargaReal: 950000,
+                hargaPromo: 380000,
+                rating: "5.0",
+                terjualNum: 6800,
+                terjual: "Terjual 6,8 rb",
+                varian: ["Hitam", "Taupe", "Maroon"],
+                deskripsi: "Tote bag berkapasitas luas dengan jahitan quilted elegan dan gantungan charm emas. Sangat cocok untuk kerja maupun bepergian.",
+                gambar: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=500&q=80",
+                wishlist: false
+            },
+            {
+                id: 6,
+                kategori: "SEPATU EVERBEST",
+                nama: "Everbest Classic Buckle Loafers",
+                kota: "Jakarta Selatan",
+                hargaReal: 820000,
+                hargaPromo: 325000,
+                rating: "4.9",
+                terjualNum: 5400,
+                terjual: "Terjual 5,4 rb",
+                varian: ["Size 37", "Size 38", "Size 39", "Size 40"],
+                deskripsi: "Sepatu loafers kulit sintetis lembut dengan aksen gesper metalik. Memberikan kesan formal dan rapi sepanjang hari.",
+                gambar: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=500&q=80",
+                wishlist: false
+            },
+            {
+                id: 7,
+                kategori: "TAS EVERBEST",
+                nama: "Everbest Mini Saddle Crossbody",
+                kota: "Jakarta Selatan",
+                hargaReal: 780000,
+                hargaPromo: 310000,
+                rating: "5.0",
+                terjualNum: 11200,
+                terjual: "Terjual 11 rb+",
+                varian: ["Caramel", "Hitam", "Ivory"],
+                deskripsi: "Tas selempang model saddle minimalis yang ringan dan praktis. Dilengkapi kompartemen kartu di bagian dalam.",
+                gambar: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=500&q=80",
+                wishlist: false
+            },
+            {
+                id: 8,
+                kategori: "SEPATU EVERBEST",
+                nama: "Everbest Sporty Knit Slip-On",
+                kota: "Jakarta Selatan",
+                hargaReal: 720000,
+                hargaPromo: 290000,
+                rating: "4.9",
+                terjualNum: 8900,
+                terjual: "Terjual 8,9 rb",
+                varian: ["Size 39", "Size 40", "Size 41", "Size 42"],
+                deskripsi: "Sepatu slip-on rajut breathable yang super ringan dan fleksibel, cocok untuk aktivitas olahraga ringan maupun jalan santai.",
+                gambar: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=500&q=80",
+                wishlist: false
+            },
+            {
+                id: 9,
+                kategori: "TAS EVERBEST",
+                nama: "Everbest Luxury Clutch & Satchel",
+                kota: "Jakarta Selatan",
+                hargaReal: 920000,
+                hargaPromo: 365000,
+                rating: "5.0",
+                terjualNum: 7300,
+                terjual: "Terjual 7,3 rb",
+                varian: ["Champagne", "Hitam"],
+                deskripsi: "Tas pesta dan acara formal dengan desain struktur kokoh, sentuhan warna elegan, serta pengunci magnetik premium.",
+                gambar: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=500&q=80&sat=-20",
+                wishlist: false
+            },
+            {
+                id: 10,
+                kategori: "TAS EVERBEST",
+                nama: "Everbest Structured Top-Handle Bag",
+                kota: "Jakarta Selatan",
+                hargaReal: 890000,
+                hargaPromo: 345000,
+                rating: "5.0",
+                terjualNum: 6200,
+                terjual: "Terjual 6,2 rb",
+                varian: ["Burgundy", "Hitam", "Latte"],
+                deskripsi: "Tas top-handle berstruktur tegas dengan aksen kunci putar emas yang mewah. Cocok untuk tampilan kantor maupun acara resmi.",
+                gambar: "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=500&q=80",
+                wishlist: false
+            },
+            {
+                id: 11,
+                kategori: "SEPATU EVERBEST",
+                nama: "Everbest Urban Runner Sport Sneakers",
+                kota: "Jakarta Selatan",
+                hargaReal: 790000,
+                hargaPromo: 315000,
+                rating: "4.9",
+                terjualNum: 9400,
+                terjual: "Terjual 9,4 rb",
+                varian: ["Size 39", "Size 40", "Size 41", "Size 42", "Size 43"],
+                deskripsi: "Sneakers sporty dengan bantalan udara empuk dan desain modern yang nyaman dipakai seharian.",
+                gambar: "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=500&q=80",
+                wishlist: false
+            },
+            {
+                id: 12,
+                kategori: "TAS EVERBEST",
+                nama: "Everbest Pleated Shoulder Bag",
+                kota: "Jakarta Selatan",
+                hargaReal: 810000,
+                hargaPromo: 330000,
+                rating: "5.0",
+                terjualNum: 7800,
+                terjual: "Terjual 7,8 rb",
+                varian: ["Ivory", "Sage Green", "Hitam"],
+                deskripsi: "Tas bahu wanita dengan aksen lipit lembut dan tali bahu nyaman. Desain chic untuk gaya kasual maupun semi-formal.",
+                gambar: "https://images.unsplash.com/photo-1575032617751-6ddec2089882?auto=format&fit=crop&w=500&q=80",
+                wishlist: false
+            },
+            {
+                id: 13,
+                kategori: "SEPATU EVERBEST",
+                nama: "Everbest Elegant Pointed Block Heels",
+                kota: "Jakarta Selatan",
+                hargaReal: 840000,
+                hargaPromo: 340000,
+                rating: "5.0",
+                terjualNum: 5900,
+                terjual: "Terjual 5,9 rb",
+                varian: ["Size 36", "Size 37", "Size 38", "Size 39"],
+                deskripsi: "Sepatu heels hak tahu 5 cm yang stabil dan tidak membuat kaki pegal, dilengkapi detail ornament metalik di ujung sepatu.",
+                gambar: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=500&q=80",
+                wishlist: false
+            },
+            {
+                id: 14,
+                kategori: "TAS EVERBEST",
+                nama: "Everbest Vintage Flap Crossbody Bag",
+                kota: "Jakarta Selatan",
+                hargaReal: 860000,
+                hargaPromo: 355000,
+                rating: "4.9",
+                terjualNum: 8100,
+                terjual: "Terjual 8,1 rb",
+                varian: ["Cokelat Tua", "Tan", "Hitam"],
+                deskripsi: "Tas selempang bergaya vintage klasik dengan penutup flap magnetik dan kompartemen dalam beritsleting.",
+                gambar: "https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?auto=format&fit=crop&w=500&q=80",
+                wishlist: false
+            },
+            {
+                id: 15,
+                kategori: "SEPATU EVERBEST",
+                nama: "Everbest Minimalist White Court Shoes",
+                kota: "Jakarta Selatan",
+                hargaReal: 760000,
+                hargaPromo: 305000,
+                rating: "5.0",
+                terjualNum: 11500,
+                terjual: "Terjual 11 rb+",
+                varian: ["Size 38", "Size 39", "Size 40", "Size 41", "Size 42"],
+                deskripsi: "Sepatu sneakers putih bersih dengan aksen monogram halus di bagian tumit. Mudah dipadukan dengan celana jeans maupun rok.",
+                gambar: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=500&q=80",
+                wishlist: false
+            },
+            {
+                id: 16,
+                kategori: "TAS EVERBEST",
+                nama: "Everbest Everyday Canvas & Leather Tote",
+                kota: "Jakarta Selatan",
+                hargaReal: 910000,
+                hargaPromo: 370000,
+                rating: "5.0",
+                terjualNum: 6500,
+                terjual: "Terjual 6,5 rb",
+                varian: ["Cream Brown", "Navy White"],
+                deskripsi: "Perpaduan bahan kanvas tebal premium dan kulit sintetis halus, muat laptop 14 inch dan perlengkapan kerja harian.",
+                gambar: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=500&q=80",
+                wishlist: false
+            },
+            {
+                id: 17,
+                kategori: "SEPATU EVERBEST",
+                nama: "Everbest Classic Leather Derby Formal",
+                kota: "Jakarta Selatan",
+                hargaReal: 880000,
+                hargaPromo: 360000,
+                rating: "4.9",
+                terjualNum: 4800,
+                terjual: "Terjual 4,8 rb",
+                varian: ["Size 40", "Size 41", "Size 42", "Size 43"],
+                deskripsi: "Sepatu formal pria berbahan kulit mengkilap lembut dengan sol karet anti-licin untuk penampilan profesional.",
+                gambar: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=500&q=80",
+                wishlist: false
+            },
+            {
+                id: 18,
+                kategori: "TAS EVERBEST",
+                nama: "Everbest Petite Vanity Box Bag",
+                kota: "Jakarta Selatan",
+                hargaReal: 770000,
+                hargaPromo: 315000,
+                rating: "5.0",
+                terjualNum: 7100,
+                terjual: "Terjual 7,1 rb",
+                varian: ["Soft Pink", "Hitam", "Beige"],
+                deskripsi: "Tas mini berbentuk vanity box yang manis dengan ritsleting ganda dan cermin kecil di bagian dalam.",
+                gambar: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=500&q=80&hue=25",
+                wishlist: false
+            },
+            {
+                id: 19,
+                kategori: "SEPATU EVERBEST",
+                nama: "Everbest Breeze Comfort Walking Shoes",
+                kota: "Jakarta Selatan",
+                hargaReal: 740000,
+                hargaPromo: 295000,
+                rating: "4.9",
+                terjualNum: 8300,
+                terjual: "Terjual 8,3 rb",
+                varian: ["Size 38", "Size 39", "Size 40", "Size 41"],
+                deskripsi: "Sepatu jalan santai dengan sirkulasi udara maksimal dan insole busa memori yang mengikuti bentuk telapak kaki.",
+                gambar: "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=500&q=80",
+                wishlist: false
+            },
+            {
+                id: 20,
+                kategori: "IKAT PINGGANG",
+                nama: "Everbest Reversible Leather Belt Buckle",
+                kota: "Jakarta Selatan",
+                hargaReal: 650000,
+                hargaPromo: 245000,
+                rating: "5.0",
+                terjualNum: 6400,
+                terjual: "Terjual 6,4 rb",
+                varian: ["105 cm", "110 cm", "115 cm", "120 cm"],
+                deskripsi: "Ikat pinggang kulit bolak-balik (Hitam & Cokelat) dengan kepala gesper logo Everbest metalik anti-karat. Cocok untuk formal maupun kasual.",
+                gambar: "https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=500&q=80",
+                wishlist: false
+            },
+            {
+                id: 21,
+                kategori: "IKAT PINGGANG",
+                nama: "Everbest Classic Monogram Men Belt",
+                kota: "Jakarta Selatan",
+                hargaReal: 680000,
+                hargaPromo: 255000,
+                rating: "4.9",
+                terjualNum: 5800,
+                terjual: "Terjual 5,8 rb",
+                varian: ["110 cm", "115 cm", "120 cm"],
+                deskripsi: "Ikat pinggang pria motif monogram elegan dengan jahitan tepi presisi dan kotak kado eksklusif Everbest.",
+                gambar: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=500&q=80",
+                wishlist: false
+            },
+            {
+                id: 22,
+                kategori: "IKAT PINGGANG",
+                nama: "Everbest Slim Gold Buckle Women Belt",
+                kota: "Jakarta Selatan",
+                hargaReal: 590000,
+                hargaPromo: 225000,
+                rating: "5.0",
+                terjualNum: 7200,
+                terjual: "Terjual 7,2 rb",
+                varian: ["Hitam", "Cream", "Tan"],
+                deskripsi: "Ikat pinggang wanita model ramping dengan gesper emas minimalis yang mempercantik tampilan dress maupun celana bahan.",
+                gambar: "https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=500&q=80&hue=15",
+                wishlist: false
+            },
+            {
+                id: 23,
+                kategori: "SANDAL EVERBEST",
+                nama: "Everbest Monogram Slide Sandals",
+                kota: "Jakarta Selatan",
+                hargaReal: 690000,
+                hargaPromo: 265000,
+                rating: "5.0",
+                terjualNum: 12100,
+                terjual: "Terjual 12 rb+",
+                varian: ["Size 37", "Size 38", "Size 39", "Size 40"],
+                deskripsi: "Sandal selop harian motif monogram khas Everbest dengan bantalan empuk dan sol karet anti-slip.",
+                gambar: "https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=500&q=80",
+                wishlist: false
+            },
+            {
+                id: 24,
+                kategori: "SANDAL EVERBEST",
+                nama: "Everbest Strappy Comfort Flat Sandals",
+                kota: "Jakarta Selatan",
+                hargaReal: 710000,
+                hargaPromo: 275000,
+                rating: "4.9",
+                terjualNum: 9300,
+                terjual: "Terjual 9,3 rb",
+                varian: ["Size 36", "Size 37", "Size 38", "Size 39", "Size 40"],
+                deskripsi: "Sandal tali wanita yang ringan dan anggun, nyaman dipakai jalan-jalan seharian tanpa membuat kaki lecet.",
+                gambar: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=500&q=80&sat=-15",
+                wishlist: false
+            },
+            {
+                id: 25,
+                kategori: "SANDAL EVERBEST",
+                nama: "Everbest Men Leather Cross Sandals",
+                kota: "Jakarta Selatan",
+                hargaReal: 730000,
+                hargaPromo: 285000,
+                rating: "5.0",
+                terjualNum: 8700,
+                terjual: "Terjual 8,7 rb",
+                varian: ["Size 40", "Size 41", "Size 42", "Size 43"],
+                deskripsi: "Sandal kulit pria model silang yang kokoh dan fleksibel dengan grip sol anti-licin untuk kenyamanan maksimal.",
+                gambar: "https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=500&q=80&hue=-20",
+                wishlist: false
+            }
+        ];
+
+        const katalogTambahan50 = [
+            { kategori: "TAS EVERBEST", nama: "Everbest Signature Monogram Boston Bag", hargaReal: 960000, hargaPromo: 375000, terjualNum: 8200, terjual: "Terjual 8,2 rb", varian: ["Cokelat Monogram", "Hitam", "Cream"], gambar: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=500&q=80&hue=10" },
+            { kategori: "TAS EVERBEST", nama: "Everbest Soft Leather Crescent Shoulder", hargaReal: 840000, hargaPromo: 335000, terjualNum: 7500, terjual: "Terjual 7,5 rb", varian: ["Ivory", "Hitam", "Sage"], gambar: "https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=500&q=80&hue=30" },
+            { kategori: "TAS EVERBEST", nama: "Everbest Golden Clasp Envelope Clutch", hargaReal: 790000, hargaPromo: 315000, terjualNum: 6100, terjual: "Terjual 6,1 rb", varian: ["Gold", "Hitam", "Silver"], gambar: "https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&w=500&q=80&hue=-15" },
+            { kategori: "TAS EVERBEST", nama: "Everbest Executive Briefcase Laptop Bag", hargaReal: 1150000, hargaPromo: 445000, terjualNum: 5300, terjual: "Terjual 5,3 rb", varian: ["Hitam", "Dark Brown"], gambar: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=500&q=80&sat=-30" },
+            { kategori: "TAS EVERBEST", nama: "Everbest Mini Drawstring Bucket Pouch", hargaReal: 750000, hargaPromo: 295000, terjualNum: 9800, terjual: "Terjual 9,8 rb", varian: ["Blush Pink", "Latte", "Hitam"], gambar: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=500&q=80&hue=20" },
+            { kategori: "TAS EVERBEST", nama: "Everbest Woven Texture Chain Crossbody", hargaReal: 880000, hargaPromo: 350000, terjualNum: 7900, terjual: "Terjual 7,9 rb", varian: ["Cream", "Caramel", "Hitam"], gambar: "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=500&q=80&hue=-10" },
+            { kategori: "TAS EVERBEST", nama: "Everbest Urban Men Crossbody Messenger", hargaReal: 820000, hargaPromo: 325000, terjualNum: 6700, terjual: "Terjual 6,7 rb", varian: ["Hitam", "Navy"], gambar: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=500&q=80&sat=-25" },
+            { kategori: "TAS EVERBEST", nama: "Everbest Pearl Handle Evening Satchel", hargaReal: 940000, hargaPromo: 365000, terjualNum: 5900, terjual: "Terjual 5,9 rb", varian: ["Putih Mutiara", "Soft Pink", "Hitam"], gambar: "https://images.unsplash.com/photo-1575032617751-6ddec2089882?auto=format&fit=crop&w=500&q=80&hue=15" },
+            { kategori: "TAS EVERBEST", nama: "Everbest Classic Two-Tone Tote Bag", hargaReal: 920000, hargaPromo: 360000, terjualNum: 8800, terjual: "Terjual 8,8 rb", varian: ["Beige Tan", "Black White"], gambar: "https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?auto=format&fit=crop&w=500&q=80&hue=25" },
+            { kategori: "TAS EVERBEST", nama: "Everbest Micro Phone Sling Wallet", hargaReal: 690000, hargaPromo: 265000, terjualNum: 11400, terjual: "Terjual 11 rb+", varian: ["Hitam", "Maroon", "Nude"], gambar: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=500&q=80&hue=-25" },
+            { kategori: "TAS EVERBEST", nama: "Everbest Belted Trapezoid Handbag", hargaReal: 970000, hargaPromo: 380000, terjualNum: 6400, terjual: "Terjual 6,4 rb", varian: ["Taupe", "Hitam", "Burgundy"], gambar: "https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=500&q=80&hue=-20" },
+            { kategori: "TAS EVERBEST", nama: "Everbest Embossed Crocodile Flap Bag", hargaReal: 930000, hargaPromo: 365000, terjualNum: 7100, terjual: "Terjual 7,1 rb", varian: ["Emerald", "Hitam", "Cream"], gambar: "https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&w=500&q=80&hue=35" },
+            { kategori: "TAS EVERBEST", nama: "Everbest Lightweight Nylon Travel Backpack", hargaReal: 990000, hargaPromo: 385000, terjualNum: 8500, terjual: "Terjual 8,5 rb", varian: ["Hitam", "Khaki", "Navy"], gambar: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=500&q=80&hue=18" },
+            { kategori: "TAS EVERBEST", nama: "Everbest Metallic Logo Camera Bag", hargaReal: 810000, hargaPromo: 320000, terjualNum: 9200, terjual: "Terjual 9,2 rb", varian: ["Off White", "Hitam", "Dusty Rose"], gambar: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=500&q=80&hue=-15" },
+            { kategori: "TAS EVERBEST", nama: "Everbest Twin-Zip Work Tote Large", hargaReal: 980000, hargaPromo: 380000, terjualNum: 6900, terjual: "Terjual 6,9 rb", varian: ["Hitam", "Cokelat Kopi"], gambar: "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=500&q=80&sat=-15" },
+            { kategori: "TAS EVERBEST", nama: "Everbest Quilted Mini Wallet & Cardholder", hargaReal: 550000, hargaPromo: 215000, terjualNum: 10800, terjual: "Terjual 10 rb+", varian: ["Hitam", "Cream", "Pink"], gambar: "https://images.unsplash.com/photo-1575032617751-6ddec2089882?auto=format&fit=crop&w=500&q=80&hue=-20" },
+            { kategori: "TAS EVERBEST", nama: "Everbest Men Leather Clutch Organizer", hargaReal: 780000, hargaPromo: 305000, terjualNum: 7400, terjual: "Terjual 7,4 rb", varian: ["Hitam", "Dark Brown"], gambar: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=500&q=80&hue=12" },
+            { kategori: "TAS EVERBEST", nama: "Everbest Ribbon Charm Dome Satchel", hargaReal: 890000, hargaPromo: 345000, terjualNum: 6600, terjual: "Terjual 6,6 rb", varian: ["Latte", "Hitam", "Baby Blue"], gambar: "https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?auto=format&fit=crop&w=500&q=80&hue=-12" },
+            { kategori: "SEPATU EVERBEST", nama: "Everbest Air Cushion Chunky Sneakers", hargaReal: 860000, hargaPromo: 335000, terjualNum: 9600, terjual: "Terjual 9,6 rb", varian: ["Size 37", "Size 38", "Size 39", "Size 40"], gambar: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80&hue=20" },
+            { kategori: "SEPATU EVERBEST", nama: "Everbest Classic Tassel Leather Loafers", hargaReal: 890000, hargaPromo: 350000, terjualNum: 6200, terjual: "Terjual 6,2 rb", varian: ["Size 40", "Size 41", "Size 42", "Size 43"], gambar: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=500&q=80&hue=15" },
+            { kategori: "SEPATU EVERBEST", nama: "Everbest Satin Bow Ballet Flat Shoes", hargaReal: 740000, hargaPromo: 285000, terjualNum: 8900, terjual: "Terjual 8,9 rb", varian: ["Size 36", "Size 37", "Size 38", "Size 39"], gambar: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=500&q=80&hue=25" },
+            { kategori: "SEPATU EVERBEST", nama: "Everbest Retro Suede Low-Top Sneakers", hargaReal: 810000, hargaPromo: 315000, terjualNum: 7800, terjual: "Terjual 7,8 rb", varian: ["Size 39", "Size 40", "Size 41", "Size 42"], gambar: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=500&q=80&hue=-18" },
+            { kategori: "SEPATU EVERBEST", nama: "Everbest Glossy Patent Office Pumps", hargaReal: 870000, hargaPromo: 340000, terjualNum: 5500, terjual: "Terjual 5,5 rb", varian: ["Size 36", "Size 37", "Size 38", "Size 39"], gambar: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=500&q=80&hue=-25" },
+            { kategori: "SEPATU EVERBEST", nama: "Everbest Flexi-Sole Men Driving Moccasins", hargaReal: 850000, hargaPromo: 330000, terjualNum: 7100, terjual: "Terjual 7,1 rb", varian: ["Size 40", "Size 41", "Size 42", "Size 43"], gambar: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=500&q=80&sat=-20" },
+            { kategori: "SEPATU EVERBEST", nama: "Everbest Mesh Breathable Jogging Shoes", hargaReal: 780000, hargaPromo: 300000, terjualNum: 10200, terjual: "Terjual 10 rb+", varian: ["Size 39", "Size 40", "Size 41", "Size 42"], gambar: "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=500&q=80&hue=18" },
+            { kategori: "SEPATU EVERBEST", nama: "Everbest Crystal Buckle Kitten Heels", hargaReal: 910000, hargaPromo: 355000, terjualNum: 6400, terjual: "Terjual 6,4 rb", varian: ["Size 36", "Size 37", "Size 38", "Size 39"], gambar: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=500&q=80&hue=12" },
+            { kategori: "SEPATU EVERBEST", nama: "Everbest Two-Tone Canvas Skate Sneakers", hargaReal: 750000, hargaPromo: 290000, terjualNum: 8400, terjual: "Terjual 8,4 rb", varian: ["Size 38", "Size 39", "Size 40", "Size 41"], gambar: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=500&q=80&hue=22" },
+            { kategori: "SEPATU EVERBEST", nama: "Everbest Executive Monk Strap Formal", hargaReal: 940000, hargaPromo: 365000, terjualNum: 4900, terjual: "Terjual 4,9 rb", varian: ["Size 40", "Size 41", "Size 42", "Size 43"], gambar: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=500&q=80&hue=-15" },
+            { kategori: "SEPATU EVERBEST", nama: "Everbest Wedge Platform Comfort Sneakers", hargaReal: 830000, hargaPromo: 325000, terjualNum: 7700, terjual: "Terjual 7,7 rb", varian: ["Size 37", "Size 38", "Size 39", "Size 40"], gambar: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=500&q=80&hue=28" },
+            { kategori: "SEPATU EVERBEST", nama: "Everbest Square-Toe Quilted Mules", hargaReal: 770000, hargaPromo: 295000, terjualNum: 9100, terjual: "Terjual 9,1 rb", varian: ["Size 36", "Size 37", "Size 38", "Size 39"], gambar: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=500&q=80&sat=-25" },
+            { kategori: "SEPATU EVERBEST", nama: "Everbest Ultra-Light Daily Slip-On Men", hargaReal: 760000, hargaPromo: 295000, terjualNum: 8600, terjual: "Terjual 8,6 rb", varian: ["Size 40", "Size 41", "Size 42", "Size 43"], gambar: "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=500&q=80&hue=16" },
+            { kategori: "SEPATU EVERBEST", nama: "Everbest Gold Chain Detail Penny Loafers", hargaReal: 840000, hargaPromo: 330000, terjualNum: 6800, terjual: "Terjual 6,8 rb", varian: ["Size 37", "Size 38", "Size 39", "Size 40"], gambar: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=500&q=80&hue=-22" },
+            { kategori: "SEPATU EVERBEST", nama: "Everbest Classic Oxford Lace-Up Shoes", hargaReal: 920000, hargaPromo: 360000, terjualNum: 5100, terjual: "Terjual 5,1 rb", varian: ["Size 40", "Size 41", "Size 42", "Size 43"], gambar: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=500&q=80&hue=25" },
+            { kategori: "SEPATU EVERBEST", nama: "Everbest Pastel Trim Court Trainers", hargaReal: 790000, hargaPromo: 310000, terjualNum: 9500, terjual: "Terjual 9,5 rb", varian: ["Size 37", "Size 38", "Size 39", "Size 40"], gambar: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=500&q=80&hue=30" },
+            { kategori: "IKAT PINGGANG", nama: "Everbest Auto-Lock Ratchet Leather Belt", hargaReal: 690000, hargaPromo: 255000, terjualNum: 7900, terjual: "Terjual 7,9 rb", varian: ["110 cm", "115 cm", "120 cm"], gambar: "https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=500&q=80&hue=-15" },
+            { kategori: "IKAT PINGGANG", nama: "Everbest Saffiano Texture Formal Belt", hargaReal: 660000, hargaPromo: 245000, terjualNum: 6300, terjual: "Terjual 6,3 rb", varian: ["105 cm", "110 cm", "115 cm"], gambar: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=500&q=80&hue=20" },
+            { kategori: "IKAT PINGGANG", nama: "Everbest Braided Woven Casual Men Belt", hargaReal: 620000, hargaPromo: 230000, terjualNum: 5700, terjual: "Terjual 5,7 rb", varian: ["110 cm", "115 cm", "120 cm"], gambar: "https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=500&q=80&hue=28" },
+            { kategori: "IKAT PINGGANG", nama: "Everbest Pearl & Gold Waist Dress Belt", hargaReal: 580000, hargaPromo: 215000, terjualNum: 8100, terjual: "Terjual 8,1 rb", varian: ["Cream", "Hitam", "Nude"], gambar: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=500&q=80&hue=-20" },
+            { kategori: "IKAT PINGGANG", nama: "Everbest Matte Gunmetal Buckle Belt", hargaReal: 670000, hargaPromo: 250000, terjualNum: 6500, terjual: "Terjual 6,5 rb", varian: ["110 cm", "115 cm", "120 cm"], gambar: "https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=500&q=80&sat=-25" },
+            { kategori: "IKAT PINGGANG", nama: "Everbest Signature V-Logo Women Belt", hargaReal: 610000, hargaPromo: 225000, terjualNum: 7400, terjual: "Terjual 7,4 rb", varian: ["Hitam", "Caramel", "Putih"], gambar: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=500&q=80&hue=12" },
+            { kategori: "IKAT PINGGANG", nama: "Everbest Gift Box Set Belt & Cardholder", hargaReal: 890000, hargaPromo: 335000, terjualNum: 9200, terjual: "Terjual 9,2 rb", varian: ["Hitam Box", "Cokelat Box"], gambar: "https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=500&q=80&hue=8" },
+            { kategori: "IKAT PINGGANG", nama: "Everbest Croc-Embossed Executive Belt", hargaReal: 680000, hargaPromo: 255000, terjualNum: 5900, terjual: "Terjual 5,9 rb", varian: ["110 cm", "115 cm", "120 cm"], gambar: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=500&q=80&sat=-15" },
+            { kategori: "SANDAL EVERBEST", nama: "Everbest Quilted Puffy Slide Sandals", hargaReal: 710000, hargaPromo: 270000, terjualNum: 10600, terjual: "Terjual 10 rb+", varian: ["Size 36", "Size 37", "Size 38", "Size 39"], gambar: "https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=500&q=80&hue=18" },
+            { kategori: "SANDAL EVERBEST", nama: "Everbest Gold Buckle H-Strap Sandals", hargaReal: 720000, hargaPromo: 275000, terjualNum: 9800, terjual: "Terjual 9,8 rb", varian: ["Size 37", "Size 38", "Size 39", "Size 40"], gambar: "https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=500&q=80&hue=30" },
+            { kategori: "SANDAL EVERBEST", nama: "Everbest Men Cushioned Sport Slides", hargaReal: 680000, hargaPromo: 255000, terjualNum: 8900, terjual: "Terjual 8,9 rb", varian: ["Size 40", "Size 41", "Size 42", "Size 43"], gambar: "https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=500&q=80&sat=-25" },
+            { kategori: "SANDAL EVERBEST", nama: "Everbest Pearl Embellished Wedge Sandals", hargaReal: 780000, hargaPromo: 295000, terjualNum: 7300, terjual: "Terjual 7,3 rb", varian: ["Size 36", "Size 37", "Size 38", "Size 39"], gambar: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=500&q=80&hue=18" },
+            { kategori: "SANDAL EVERBEST", nama: "Everbest Braided Two-Strap Flat Mules", hargaReal: 700000, hargaPromo: 265000, terjualNum: 8500, terjual: "Terjual 8,5 rb", varian: ["Size 37", "Size 38", "Size 39", "Size 40"], gambar: "https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=500&q=80&hue=-10" },
+            { kategori: "SANDAL EVERBEST", nama: "Everbest Men Double-Buckle Cork Sandals", hargaReal: 750000, hargaPromo: 285000, terjualNum: 7600, terjual: "Terjual 7,6 rb", varian: ["Size 40", "Size 41", "Size 42", "Size 43"], gambar: "https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=500&q=80&hue=12" },
+            { kategori: "SANDAL EVERBEST", nama: "Everbest Slingback Low Block Heel Sandals", hargaReal: 790000, hargaPromo: 300000, terjualNum: 6800, terjual: "Terjual 6,8 rb", varian: ["Size 36", "Size 37", "Size 38", "Size 39"], gambar: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=500&q=80&hue=-12" },
+            { kategori: "SANDAL EVERBEST", nama: "Everbest Soft-Touch Everyday Flip Sandals", hargaReal: 650000, hargaPromo: 245000, terjualNum: 11200, terjual: "Terjual 11 rb+", varian: ["Size 37", "Size 38", "Size 39", "Size 40"], gambar: "https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=500&q=80&hue=24" }
+        ];
+
+        katalogTambahan50.forEach((item, idx) => {
+            produkList.push({
+                id: 26 + idx,
+                kategori: item.kategori,
+                nama: item.nama,
+                kota: "Jakarta Selatan",
+                hargaReal: item.hargaReal,
+                hargaPromo: item.hargaPromo,
+                rating: idx % 3 === 0 ? "4.9" : "5.0",
+                terjualNum: item.terjualNum,
+                terjual: item.terjual,
+                varian: item.varian,
+                deskripsi: `${item.nama} koleksi resmi EVERBEST Official Store dengan material premium pilihan, jahitan presisi, dan sol/struktur nyaman dipakai seharian. Lengkap dengan box & dustbag original.`,
+                gambar: item.gambar,
+                wishlist: false
+            });
+        });
+
+        const fotoCloudinaryUser = [
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797659786/f911cec9bf7a667469af2d915a0bb93e.webp", nama: "Everbest New Arrival Exclusive Series 01", kategori: "TAS EVERBEST", hargaReal: 950000, hargaPromo: 365000, varian: ["Original", "Hitam", "Cream"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797659786/07a8140170274b7d68ab30c72f5c255c.webp", nama: "Everbest New Arrival Exclusive Series 02", kategori: "TAS EVERBEST", hargaReal: 920000, hargaPromo: 355000, varian: ["Original", "Hitam", "Latte"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797659786/8234d05cc40d686577379d0a9129c17e.webp", nama: "Everbest New Arrival Exclusive Series 03", kategori: "TAS EVERBEST", hargaReal: 890000, hargaPromo: 345000, varian: ["Original", "Cream", "Cokelat"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797659786/4cdde96a005a0b3d0ccd679929cad032.webp", nama: "Everbest New Arrival Exclusive Series 04", kategori: "SEPATU EVERBEST", hargaReal: 840000, hargaPromo: 325000, varian: ["Size 37", "Size 38", "Size 39", "Size 40"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797659785/37dfcc6588491580326b832ee9a7321d.webp", nama: "Everbest New Arrival Exclusive Series 05", kategori: "TAS EVERBEST", hargaReal: 940000, hargaPromo: 360000, varian: ["Original", "Hitam", "Ivory"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797659785/c9bbb6ecd648e33b6131fe5ae0fb5714.webp", nama: "Everbest New Arrival Exclusive Series 06", kategori: "SEPATU EVERBEST", hargaReal: 820000, hargaPromo: 315000, varian: ["Size 38", "Size 39", "Size 40", "Size 41"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797659785/d20ec938dad828e564e57ee196a562ad.webp", nama: "Everbest New Arrival Exclusive Series 07", kategori: "TAS EVERBEST", hargaReal: 910000, hargaPromo: 350000, varian: ["Original", "Taupe", "Hitam"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797659785/e9dcf7d5966fa14527369c12c836c9e4.webp", nama: "Everbest New Arrival Exclusive Series 08", kategori: "SANDAL EVERBEST", hargaReal: 730000, hargaPromo: 275000, varian: ["Size 37", "Size 38", "Size 39", "Size 40"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797659785/f05323927c110fec7f4fb4f2a1e63bee.webp", nama: "Everbest New Arrival Exclusive Series 09", kategori: "TAS EVERBEST", hargaReal: 880000, hargaPromo: 340000, varian: ["Original", "Hitam", "Beige"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797659785/621c867439977d146181dbb585964cc7.webp", nama: "Everbest New Arrival Exclusive Series 10", kategori: "IKAT PINGGANG", hargaReal: 680000, hargaPromo: 250000, varian: ["105 cm", "110 cm", "115 cm", "120 cm"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797659784/8fa7a794639907ee45683256d53222da.webp", nama: "Everbest New Arrival Exclusive Series 11", kategori: "TAS EVERBEST", hargaReal: 960000, hargaPromo: 370000, varian: ["Original", "Hitam", "Maroon"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797659784/48269b0ea8381e64bfe11366b2ce36bf.webp", nama: "Everbest New Arrival Exclusive Series 12", kategori: "SEPATU EVERBEST", hargaReal: 860000, hargaPromo: 330000, varian: ["Size 38", "Size 39", "Size 40", "Size 41"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797659784/c67b38b322cfdf5a07b59095a3b959a8.webp", nama: "Everbest New Arrival Exclusive Series 13", kategori: "TAS EVERBEST", hargaReal: 930000, hargaPromo: 360000, varian: ["Original", "Cream", "Hitam"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797659784/6016a76d49c0630176dc5c4f7e8a3065.webp", nama: "Everbest New Arrival Exclusive Series 14", kategori: "SANDAL EVERBEST", hargaReal: 720000, hargaPromo: 270000, varian: ["Size 36", "Size 37", "Size 38", "Size 39"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797659784/2ae13ade31011bc8bd5177f21d152a1c.webp", nama: "Everbest New Arrival Exclusive Series 15", kategori: "TAS EVERBEST", hargaReal: 900000, hargaPromo: 350000, varian: ["Original", "Caramel", "Hitam"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797659783/e628f6151e3c121dea2c678d03efd3c9.webp", nama: "Everbest New Arrival Exclusive Series 16", kategori: "SEPATU EVERBEST", hargaReal: 850000, hargaPromo: 325000, varian: ["Size 39", "Size 40", "Size 41", "Size 42"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797659783/0bf9069fdc063c7fa2a42a64f10d732f.webp", nama: "Everbest New Arrival Exclusive Series 17", kategori: "TAS EVERBEST", hargaReal: 970000, hargaPromo: 375000, varian: ["Original", "Hitam", "Navy"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797659783/99344bfb95494af3ff49ed796b1f8d76.webp", nama: "Everbest New Arrival Exclusive Series 18", kategori: "IKAT PINGGANG", hargaReal: 660000, hargaPromo: 245000, varian: ["105 cm", "110 cm", "115 cm"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797659783/db15c6b95a147889d78a37d6325fa3cf.webp", nama: "Everbest New Arrival Exclusive Series 19", kategori: "TAS EVERBEST", hargaReal: 890000, hargaPromo: 345000, varian: ["Original", "Ivory", "Hitam"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797659783/490f9a0fd1d3ef5b565968556ca36485.webp", nama: "Everbest New Arrival Exclusive Series 20", kategori: "SANDAL EVERBEST", hargaReal: 740000, hargaPromo: 280000, varian: ["Size 37", "Size 38", "Size 39", "Size 40"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797659783/3b7e04483c411cc2d74be2de416e78d4.webp", nama: "Everbest New Arrival Exclusive Series 21", kategori: "TAS EVERBEST", hargaReal: 980000, hargaPromo: 380000, varian: ["Original", "Hitam", "Cream"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797674337/b897dab2c5762d8b225d8dfc50d72654.webp", nama: "Everbest New Arrival Exclusive Series 22", kategori: "TAS EVERBEST", hargaReal: 960000, hargaPromo: 370000, varian: ["Original", "Hitam", "Cream"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797674337/371c3b37ec38f4cae175b5bc2c0c9ce1.webp", nama: "Everbest New Arrival Exclusive Series 23", kategori: "TAS EVERBEST", hargaReal: 940000, hargaPromo: 360000, varian: ["Original", "Latte", "Hitam"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797674337/d424e1e68fda5fe6e677696af20fc199.webp", nama: "Everbest New Arrival Exclusive Series 24", kategori: "SEPATU EVERBEST", hargaReal: 850000, hargaPromo: 330000, varian: ["Size 37", "Size 38", "Size 39", "Size 40"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797674336/5fc1453ffb62fbcdd3cbf9a0df8075c9.webp", nama: "Everbest New Arrival Exclusive Series 25", kategori: "TAS EVERBEST", hargaReal: 910000, hargaPromo: 350000, varian: ["Original", "Cream", "Cokelat"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797674336/720a7f4421676332ae22e36f881f3179.webp", nama: "Everbest New Arrival Exclusive Series 26", kategori: "SEPATU EVERBEST", hargaReal: 830000, hargaPromo: 320000, varian: ["Size 38", "Size 39", "Size 40", "Size 41"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797674336/6a029cdd40500e85cd54f6325b35611a.webp", nama: "Everbest New Arrival Exclusive Series 27", kategori: "TAS EVERBEST", hargaReal: 950000, hargaPromo: 365000, varian: ["Original", "Hitam", "Ivory"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797674336/5074f8b94c5d35251bc5658e8a021b7f.webp", nama: "Everbest New Arrival Exclusive Series 28", kategori: "SANDAL EVERBEST", hargaReal: 740000, hargaPromo: 280000, varian: ["Size 37", "Size 38", "Size 39", "Size 40"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797674336/33d39561de747b660ba8378b8695ef3c.webp", nama: "Everbest New Arrival Exclusive Series 29", kategori: "TAS EVERBEST", hargaReal: 890000, hargaPromo: 345000, varian: ["Original", "Taupe", "Hitam"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797674336/73f2fc7cd5da58c3e8a209ac389a74a7.webp", nama: "Everbest New Arrival Exclusive Series 30", kategori: "IKAT PINGGANG", hargaReal: 690000, hargaPromo: 255000, varian: ["105 cm", "110 cm", "115 cm", "120 cm"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797674336/75b27063e6d90b3d9f110f20ce975813.webp", nama: "Everbest New Arrival Exclusive Series 31", kategori: "TAS EVERBEST", hargaReal: 970000, hargaPromo: 375000, varian: ["Original", "Hitam", "Beige"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797674336/f7c80f0c506c6c56503fbf6790e51e89.webp", nama: "Everbest New Arrival Exclusive Series 32", kategori: "SEPATU EVERBEST", hargaReal: 870000, hargaPromo: 335000, varian: ["Size 38", "Size 39", "Size 40", "Size 41"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797674335/36a84e3fcd4ba5fc1d6a9863ed865150.webp", nama: "Everbest New Arrival Exclusive Series 33", kategori: "TAS EVERBEST", hargaReal: 930000, hargaPromo: 360000, varian: ["Original", "Hitam", "Maroon"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797674335/a5b99fe0cbfa2de7a62783ba1031fdc9.webp", nama: "Everbest New Arrival Exclusive Series 34", kategori: "SANDAL EVERBEST", hargaReal: 720000, hargaPromo: 270000, varian: ["Size 36", "Size 37", "Size 38", "Size 39"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797674335/14325b1d1fc4baa6f1ca9c6a5c35e0f3.webp", nama: "Everbest New Arrival Exclusive Series 35", kategori: "TAS EVERBEST", hargaReal: 900000, hargaPromo: 350000, varian: ["Original", "Cream", "Hitam"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797674335/f1fe3d9973a89bb64362aa497c5a3a38.webp", nama: "Everbest New Arrival Exclusive Series 36", kategori: "SEPATU EVERBEST", hargaReal: 860000, hargaPromo: 330000, varian: ["Size 39", "Size 40", "Size 41", "Size 42"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797674335/c1184906bc2c0ba7bfa93ee95d54cea4.webp", nama: "Everbest New Arrival Exclusive Series 37", kategori: "TAS EVERBEST", hargaReal: 980000, hargaPromo: 380000, varian: ["Original", "Caramel", "Hitam"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797674334/d0b336b2758a21405896972249a8de6c.webp", nama: "Everbest New Arrival Exclusive Series 38", kategori: "IKAT PINGGANG", hargaReal: 670000, hargaPromo: 250000, varian: ["105 cm", "110 cm", "115 cm"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797674335/eb07617a7bf43fd2cc1695727aa6dddc.webp", nama: "Everbest New Arrival Exclusive Series 39", kategori: "TAS EVERBEST", hargaReal: 920000, hargaPromo: 355000, varian: ["Original", "Hitam", "Navy"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797674334/b21089846e05feaaab58268ee8fdff03.webp", nama: "Everbest New Arrival Exclusive Series 40", kategori: "SANDAL EVERBEST", hargaReal: 750000, hargaPromo: 285000, varian: ["Size 37", "Size 38", "Size 39", "Size 40"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797674334/79cdb5e4ef5db82073e68d8ce5a24180.webp", nama: "Everbest New Arrival Exclusive Series 41", kategori: "TAS EVERBEST", hargaReal: 940000, hargaPromo: 360000, varian: ["Original", "Ivory", "Hitam"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797674334/0af38f0d677475a911026191a3f41702.webp", nama: "Everbest New Arrival Exclusive Series 42", kategori: "SEPATU EVERBEST", hargaReal: 840000, hargaPromo: 325000, varian: ["Size 37", "Size 38", "Size 39", "Size 40"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797674333/6cfe27718c82f0defe1d8e6f2b0e3947.webp", nama: "Everbest New Arrival Exclusive Series 43", kategori: "TAS EVERBEST", hargaReal: 910000, hargaPromo: 350000, varian: ["Original", "Hitam", "Cream"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797674333/42d0e6a746c3ac5668f4da120bcea716.webp", nama: "Everbest New Arrival Exclusive Series 44", kategori: "SANDAL EVERBEST", hargaReal: 730000, hargaPromo: 275000, varian: ["Size 36", "Size 37", "Size 38", "Size 39"] },
+            { url: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797674333/098b86162bd8bd318b42ded85571a46a.webp", nama: "Everbest New Arrival Exclusive Series 45", kategori: "TAS EVERBEST", hargaReal: 990000, hargaPromo: 385000, varian: ["Original", "Hitam", "Latte"] }
+        ];
+
+        fotoCloudinaryUser.slice().reverse().forEach((item, idx) => {
+            const nomorAsli = fotoCloudinaryUser.length - idx;
+            const ulasanVariasi = 115 + ((nomorAsli * 37) % 420);
+            const fotoVariasi = 14 + ((nomorAsli * 13) % 68);
+            const terjualAngka = 14800 - (nomorAsli * 185);
+            const terjualLabel = terjualAngka >= 10000
+                ? `Terjual ${(terjualAngka / 1000).toFixed(1).replace('.', ',')} rb`
+                : `Terjual ${(terjualAngka / 1000).toFixed(1).replace('.', ',')} rb`;
+            const ratingVariasi = (nomorAsli % 4 === 0) ? "4.9" : "5.0";
+
+            produkList.unshift({
+                id: 75 + nomorAsli,
+                kategori: item.kategori,
+                nama: item.nama,
+                kota: "Jakarta Selatan",
+                hargaReal: item.hargaReal,
+                hargaPromo: item.hargaPromo,
+                rating: ratingVariasi,
+                jumlahUlasan: ulasanVariasi,
+                fotoUlasan: fotoVariasi,
+                terjualNum: terjualAngka,
+                terjual: terjualLabel,
+                varian: item.varian,
+                deskripsi: `${item.nama} koleksi terbaru EVERBEST Official Store. Material premium original lengkap dengan box, dustbag, dan garansi resmi 100%.`,
+                gambar: item.url,
+                wishlist: false
+            });
+        });
+
+        // Lengkapi variasi jumlahUlasan & fotoUlasan untuk seluruh produk lainnya (ID 1 - 75) agar unik & tidak seragam
+        produkList.forEach((p, idx) => {
+            if (p.jumlahUlasan === undefined) {
+                p.jumlahUlasan = 95 + ((p.id * 29 + idx * 11) % 380);
+            }
+            if (p.fotoUlasan === undefined) {
+                p.fotoUlasan = 12 + ((p.id * 17 + idx * 7) % 55);
+            }
+        });
+
+        // Penyimpanan Permanen di Browser (localStorage)
+        const STORAGE_KEY_PRODUK = "everbest_official_produk_v2";
+
+        function muatProdukPermanen() {
+            try {
+                const dataTersimpan = localStorage.getItem(STORAGE_KEY_PRODUK);
+                if (dataTersimpan) {
+                    const parsed = JSON.parse(dataTersimpan);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        produkList.length = 0;
+                        parsed.forEach(item => produkList.push(item));
+                    }
+                } else {
+                    simpanProdukPermanen();
+                }
+            } catch (e) {
+                console.warn("Gagal memuat penyimpanan lokal:", e);
+            }
+        }
+
+        function simpanProdukPermanen() {
+            try {
+                localStorage.setItem(STORAGE_KEY_PRODUK, JSON.stringify(produkList));
+                return true;
+            } catch (e) {
+                console.warn("Gagal menyimpan ke penyimpanan lokal:", e);
+                return false;
+            }
+        }
+
+        function resetDataProdukPermanen() {
+            try {
+                localStorage.removeItem(STORAGE_KEY_PRODUK);
+                tampilkanNotifikasi("Katalog dikembalikan ke awal, memuat ulang...");
+                setTimeout(() => location.reload(), 900);
+            } catch (e) {
+                location.reload();
+            }
+        }
+
+        // Jalankan pemuatan data permanen saat halaman dibuka
+        muatProdukPermanen();
+
+        // State Aplikasi
+        let keranjang = [];
+        let kategoriAktif = "SEMUA";
+        let kataKunciCari = "";
+        let urutanAktif = "terlaris";
+        let voucherDiskon = 0;
+        let varianDipilihSementara = "";
+        let produkDetailAktif = null;
+        let intervalKomentarAuto = null;
+        let indexKomentarAuto = 0;
+        let intervalUlasanToko = null;
+        let indexUlasanToko = 0;
+        let totalUlasanTokoCount = 18420;
+        let asalBukaDetail = "TOKO";
+
+        let daftarUlasanToko = [
+            {
+                nama: "Nadia Putri",
+                avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80",
+                fotoTesti: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=300&q=80",
+                waktu: "Baru saja",
+                produk: "Everbest Lizard Doctor Bag Original",
+                varian: "Hitam",
+                teks: "Tas Everbest Lizard-nya bagus banget, jahitan rapi, box & dustbag lengkap original. Harga promo worth it parah!"
+            },
+            {
+                nama: "Rizky Pratama",
+                avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80",
+                fotoTesti: "https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=300&q=80",
+                waktu: "1 menit lalu",
+                produk: "Everbest Monogram Casual Sneakers",
+                varian: "Size 41",
+                teks: "Sneakers empuk banget dipake jalan jauh, pengiriman super cepat dan dapat bebas ongkir."
+            }
+        ];
+
+        const bankKomentarOtomatis = [
+            {
+                nama: "Bella Saphira",
+                avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80",
+                fotoTesti: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=300&q=80",
+                teks: "Tasnya mungil tapi muat HP pro max, dompet lipat sama lipstik. Tali rantainya kokoh."
+            },
+            {
+                nama: "Dian Permata",
+                avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=100&q=80",
+                fotoTesti: "https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=300&q=80",
+                teks: "Beliin buat kado suami, kulitnya halus dan keliatannya mahal banget. Box aman pake bubble wrap tebel."
+            },
+            {
+                nama: "Intan Kusuma",
+                avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+                fotoTesti: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=300&q=80",
+                teks: "Sandal Everbest andalan sehari-hari, solnya anti slip dan motif monogramnya elegan."
+            },
+            {
+                nama: "Nadia Rahmawati",
+                avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80",
+                fotoTesti: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=300&q=80",
+                teks: "Barang baru sampai, packing super rapi dan wangi baru. Kualitas original gak diragukan lagi!"
+            },
+            {
+                nama: "Kartika Sari",
+                avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=100&q=80",
+                fotoTesti: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=300&q=80",
+                teks: "Pengiriman kilat banget, kemarin pesan hari ini sudah mendarat. Harga promo hemat parah!"
+            }
+        ];
+
+        function formatRupiah(angka) {
+            return "Rp" + angka.toLocaleString("id-ID");
+        }
+
+        // Render Katalog Produk
+        function renderProduk() {
+            const tabCountEl = document.getElementById("jumlah-produk-tab");
+            if (tabCountEl) tabCountEl.innerText = produkList.length;
+
+            const container = document.getElementById("product-grid");
+            let hasil = produkList.filter(item => {
+                const diskonPersen = Math.round(((item.hargaReal - item.hargaPromo) / item.hargaReal) * 100);
+                const cocokKategori = kategoriAktif === "SEMUA" ||
+                                      (kategoriAktif === "PROMO" ? diskonPersen >= 60 : item.kategori === kategoriAktif);
+                const cocokCari = item.nama.toLowerCase().includes(kataKunciCari.toLowerCase()) ||
+                                  item.kategori.toLowerCase().includes(kataKunciCari.toLowerCase());
+                return cocokKategori && cocokCari;
+            });
+
+            if (urutanAktif === "termurah") {
+                hasil.sort((a, b) => a.hargaPromo - b.hargaPromo);
+            } else if (urutanAktif === "termahal") {
+                hasil.sort((a, b) => b.hargaPromo - a.hargaPromo);
+            } else if (urutanAktif === "diskon") {
+                hasil.sort((a, b) => ((b.hargaReal - b.hargaPromo) / b.hargaReal) - ((a.hargaReal - a.hargaPromo) / a.hargaReal));
+            } else {
+                hasil.sort((a, b) => b.terjualNum - a.terjualNum);
+            }
+
+            if (hasil.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-2 bg-white rounded-xl p-8 text-center border border-gray-200">
+                        <i class="fa-solid fa-box-open text-3xl text-gray-300 mb-2"></i>
+                        <p class="text-sm font-bold text-gray-800">Produk tidak ditemukan</p>
+                        <p class="text-xs text-gray-500 mt-1">Coba kata kunci lain atau lihat semua produk toko.</p>
+                        <button onclick="resetPencarian(); filterKategori('SEMUA')" class="mt-3 px-4 py-2 rounded-lg tokped-green text-white text-xs font-bold">
+                            Tampilkan Semua Produk
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = hasil.map(item => {
+                const diskon = Math.round(((item.hargaReal - item.hargaPromo) / item.hargaReal) * 100);
+                return `
+                <article class="bg-white rounded-xl border border-gray-200/80 shadow-xs overflow-hidden flex flex-col justify-between transition hover:shadow-md">
+                    <div>
+                        <div onclick="bukaDetailProduk(${item.id})" class="relative aspect-square bg-gray-100 overflow-hidden cursor-pointer group">
+                            <img src="${item.gambar}" alt="${item.nama}"
+                                 onerror="this.src='https://placehold.co/400x400/f3f4f6/6b7280?text=EVERBEST'"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+
+                            <button onclick="event.stopPropagation(); toggleWishlist(${item.id})"
+                                    class="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 shadow-xs flex items-center justify-center active:scale-90 transition">
+                                <i class="${item.wishlist ? 'fa-solid text-red-500' : 'fa-regular text-gray-600'} fa-heart text-xs"></i>
+                            </button>
+
+                            <span class="absolute bottom-0 left-0 bg-gradient-to-r from-[#00AA5B] to-emerald-500 text-white text-[9px] font-extrabold px-2 py-0.5 rounded-tr-lg">
+                                Bebas Ongkir
+                            </span>
+                        </div>
+
+                        <div onclick="bukaDetailProduk(${item.id})" class="p-2.5 pb-1 cursor-pointer">
+                            <h3 class="text-xs font-medium text-gray-800 line-clamp-2 leading-snug min-h-[32px]" title="${item.nama}">
+                                ${item.nama}
+                            </h3>
+
+                            <div class="text-sm font-extrabold text-gray-900 mt-1">
+                                ${formatRupiah(item.hargaPromo)}
+                            </div>
+
+                            <div class="flex items-center gap-1 mt-0.5">
+                                <span class="bg-red-100 text-red-600 text-[10px] font-extrabold px-1 rounded">
+                                    ${diskon}%
+                                </span>
+                                <span class="text-[11px] text-gray-400 font-medium harga-coret">
+                                    ${formatRupiah(item.hargaReal)}
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-1 text-[10px] text-gray-500 mt-1.5">
+                                <i class="fa-solid fa-star text-amber-400 text-[10px]"></i>
+                                <span class="font-semibold text-gray-700">${item.rating}</span>
+                                <span>|</span>
+                                <span class="truncate">${item.terjual}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-2.5 pt-1.5">
+                        <button onclick="tambahKeranjang(${item.id}, '${item.varian[0]}')"
+                                class="w-full py-1.5 px-2.5 rounded-lg border tokped-border-green tokped-text-green hover:bg-green-50 active:scale-95 font-bold text-xs flex items-center justify-center gap-1 transition">
+                            <i class="fa-solid fa-plus text-[10px]"></i>
+                            <span>Keranjang</span>
+                        </button>
+                    </div>
+                </article>
+                `;
+            }).join("");
+        }
+
+        function cariProduk(keyword) {
+            kataKunciCari = keyword;
+            const clearBtn = document.getElementById("clear-search");
+            if (keyword.trim().length > 0) {
+                clearBtn.classList.remove("hidden");
+            } else {
+                clearBtn.classList.add("hidden");
+            }
+            renderProduk();
+        }
+
+        function resetPencarian() {
+            kataKunciCari = "";
+            document.getElementById("search-input").value = "";
+            document.getElementById("clear-search").classList.add("hidden");
+            renderProduk();
+        }
+
+        function filterKategori(kategori) {
+            kategoriAktif = kategori;
+            if (kategori === "PROMO") {
+                urutanAktif = "diskon";
+                const sortEl = document.getElementById("sort-select");
+                if (sortEl) sortEl.value = "diskon";
+            }
+            renderProduk();
+
+            const btnMap = {
+                'SEMUA': document.getElementById('btn-filter-semua'),
+                'TAS EVERBEST': document.getElementById('btn-filter-tas'),
+                'SEPATU EVERBEST': document.getElementById('btn-filter-sepatu'),
+                'IKAT PINGGANG': document.getElementById('btn-filter-belt'),
+                'SANDAL EVERBEST': document.getElementById('btn-filter-sandal'),
+                'PROMO': document.getElementById('btn-filter-promo')
+            };
+
+            Object.keys(btnMap).forEach(key => {
+                const btn = btnMap[key];
+                if (!btn) return;
+                const extraClass = key === 'PROMO' ? ' flex items-center gap-1' : '';
+                if (key === kategori) {
+                    btn.className = "px-3 py-1 rounded-full bg-green-50 border tokped-border-green tokped-text-green text-[11px] font-bold transition" + extraClass;
+                } else {
+                    btn.className = "px-3 py-1 rounded-full bg-white border border-gray-300 text-gray-600 text-[11px] font-semibold transition" + extraClass;
+                }
+            });
+        }
+
+        function urutkanProduk(mode) {
+            urutanAktif = mode;
+            renderProduk();
+        }
+
+        function gantiTabToko(tab) {
+            const secKatalog = document.getElementById("section-katalog");
+            const secUlasan = document.getElementById("section-ulasan");
+            const tabs = ["produk", "promo", "ulasan"];
+
+            tabs.forEach(t => {
+                const el = document.getElementById("tab-" + t);
+                if (t === tab) {
+                    el.className = "pb-2 text-xs font-extrabold tokped-text-green border-b-2 tokped-border-green transition";
+                } else {
+                    el.className = "pb-2 text-xs font-semibold text-gray-500 hover:text-gray-800 border-b-2 border-transparent transition";
+                }
+            });
+
+            if (tab === "ulasan") {
+                secKatalog.classList.add("hidden");
+                secUlasan.classList.remove("hidden");
+                renderUlasanToko();
+                mulaiIntervalUlasanToko();
+            } else {
+                hentikanIntervalUlasanToko();
+                secUlasan.classList.add("hidden");
+                secKatalog.classList.remove("hidden");
+                if (tab === "promo") {
+                    document.getElementById("sort-select").value = "diskon";
+                    urutkanProduk("diskon");
+                    tampilkanNotifikasi("Menampilkan produk diskon terbesar");
+                }
+            }
+        }
+
+        function renderUlasanToko() {
+            const container = document.getElementById("ulasan-toko-list");
+            const badgeTotal = document.getElementById("ulasan-toko-total-badge");
+            if (!container) return;
+
+            if (badgeTotal) {
+                badgeTotal.innerText = `${totalUlasanTokoCount.toLocaleString("id-ID")} Ulasan`;
+            }
+
+            container.innerHTML = daftarUlasanToko.map((u, idx) => `
+                <div class="${idx > 0 ? 'pt-3' : 'pt-1'} flex items-start gap-2.5 transition-all duration-300">
+                    <img src="${u.avatar}" alt="${u.nama}"
+                         onerror="this.src='https://placehold.co/80x80/00AA5B/ffffff?text=${u.nama.charAt(0)}'"
+                         class="w-9 h-9 rounded-full object-cover border border-gray-200 shrink-0 mt-0.5">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-1">
+                            <p class="text-xs font-bold text-gray-900 truncate">${u.nama}</p>
+                            <span class="text-[10px] tokped-text-green font-semibold shrink-0">
+                                <i class="fa-solid fa-circle-check mr-0.5"></i>${u.waktu}
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-1.5 mt-0.5 flex-wrap">
+                            <div class="flex items-center gap-0.5 text-amber-400 text-[10px]">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-[10px] text-gray-400">• Varian: ${u.varian}</span>
+                        </div>
+                        <p class="text-[10px] font-semibold text-gray-500 mt-0.5 truncate">${u.produk}</p>
+                        <p class="text-xs text-gray-700 mt-1 leading-relaxed">${u.teks}</p>
+                        <div class="mt-2 flex items-center gap-2">
+                            <img src="${u.fotoTesti}"
+                                 alt="Foto Bukti Barang Sampai"
+                                 onerror="this.src='https://placehold.co/120x120/f3f4f6/6b7280?text=Barang+Sampai'"
+                                 class="w-14 h-14 rounded-lg object-cover border border-gray-200 shadow-2xs">
+                            <span class="text-[10px] text-gray-400 italic">Bukti foto barang sampai & packing</span>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function mulaiIntervalUlasanToko() {
+            hentikanIntervalUlasanToko();
+            intervalUlasanToko = setInterval(() => {
+                const dataBaru = bankKomentarOtomatis[indexUlasanToko % bankKomentarOtomatis.length];
+                const produkAcak = produkList[indexUlasanToko % produkList.length];
+                const varianAcak = produkAcak.varian[0] || "Original";
+                indexUlasanToko++;
+                totalUlasanTokoCount++;
+
+                daftarUlasanToko.unshift({
+                    nama: dataBaru.nama,
+                    avatar: dataBaru.avatar,
+                    fotoTesti: dataBaru.fotoTesti,
+                    waktu: "Baru saja",
+                    produk: produkAcak.nama,
+                    varian: varianAcak,
+                    teks: dataBaru.teks
+                });
+
+                renderUlasanToko();
+            }, 5000);
+        }
+
+        function hentikanIntervalUlasanToko() {
+            if (intervalUlasanToko) {
+                clearInterval(intervalUlasanToko);
+                intervalUlasanToko = null;
+            }
+        }
+
+        // =========================================================
+        // FITUR KELOLA PRODUK & KEAMANAN PIN ADMIN
+        // =========================================================
+        const PIN_ADMIN_TOKO = "254722"; // Kode PIN rahasia Admin
+        let adminTerverifikasi = false;
+        let modeKelolaTertunda = "TAMBAH";
+
+        function bukaKelolaProdukModal(mode = "TAMBAH") {
+            if (!adminTerverifikasi) {
+                modeKelolaTertunda = mode;
+                const pinModal = document.getElementById("admin-pin-modal");
+                const pinInput = document.getElementById("admin-pin-input");
+                const pinError = document.getElementById("admin-pin-error");
+                pinInput.value = "";
+                pinError.classList.add("hidden");
+                pinModal.classList.remove("hidden");
+                pinModal.classList.add("flex");
+                setTimeout(() => pinInput.focus(), 100);
+                return;
+            }
+            lanjutBukaKelolaProduk(mode);
+        }
+
+        function verifikasiPinAdmin() {
+            const pinInput = document.getElementById("admin-pin-input");
+            const pinError = document.getElementById("admin-pin-error");
+            if (pinInput.value.trim() === PIN_ADMIN_TOKO) {
+                adminTerverifikasi = true;
+                tutupPinAdminModal();
+                tampilkanNotifikasi("Akses Admin berhasil dibuka!");
+                lanjutBukaKelolaProduk(modeKelolaTertunda);
+            } else {
+                pinError.classList.remove("hidden");
+                pinInput.value = "";
+                pinInput.focus();
+            }
+        }
+
+        function tutupPinAdminModal() {
+            const pinModal = document.getElementById("admin-pin-modal");
+            pinModal.classList.add("hidden");
+            pinModal.classList.remove("flex");
+        }
+
+        function kunciAdminUlang() {
+            adminTerverifikasi = false;
+            tutupKelolaProdukModal();
+            tampilkanNotifikasi("Akses Admin telah dikunci kembali");
+        }
+
+        function lanjutBukaKelolaProduk(mode = "TAMBAH") {
+            resetFormProduk();
+            renderDaftarKelolaProduk("");
+            const modal = document.getElementById("manage-product-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            modal.scrollTop = 0;
+
+            if (mode === "EDIT") {
+                const searchEl = document.getElementById("manage-search");
+                if (searchEl) searchEl.focus();
+                tampilkanNotifikasi("Pilih produk di bawah untuk diedit");
+            } else {
+                const namaEl = document.getElementById("manage-nama");
+                if (namaEl) namaEl.focus();
+            }
+        }
+
+        function tutupKelolaProdukModal() {
+            const modal = document.getElementById("manage-product-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function previewGambarManage(url) {
+            const box = document.getElementById("manage-preview-box");
+            const img = document.getElementById("manage-preview-img");
+            if (url && url.trim().startsWith("http")) {
+                img.src = url.trim();
+                box.classList.remove("hidden");
+            } else {
+                box.classList.add("hidden");
+            }
+        }
+
+        function resetFormProduk() {
+            document.getElementById("manage-id").value = "";
+            document.getElementById("manage-nama").value = "";
+            document.getElementById("manage-kategori").value = "TAS EVERBEST";
+            document.getElementById("manage-varian").value = "Original, Hitam, Cream";
+            document.getElementById("manage-harga-real").value = "";
+            document.getElementById("manage-harga-promo").value = "";
+            document.getElementById("manage-rating").value = "5.0";
+            document.getElementById("manage-jumlah-ulasan").value = "209";
+            document.getElementById("manage-foto-ulasan").value = "32";
+            document.getElementById("manage-terjual").value = "Terjual 12 rb+";
+            document.getElementById("manage-gambar").value = "";
+            document.getElementById("manage-deskripsi").value = "";
+            document.getElementById("manage-preview-box").classList.add("hidden");
+
+            document.getElementById("form-produk-title").innerHTML = `<i class="fa-solid fa-circle-plus tokped-text-green"></i><span>Tambah Produk Baru</span>`;
+            document.getElementById("edit-mode-badge").classList.add("hidden");
+            document.getElementById("btn-batal-edit").classList.add("hidden");
+            document.getElementById("btn-simpan-produk-text").innerText = "Simpan Produk Baru";
+        }
+
+        function pilihProdukUntukEdit(id) {
+            const produk = produkList.find(p => p.id === id);
+            if (!produk) return;
+
+            document.getElementById("manage-id").value = produk.id;
+            document.getElementById("manage-nama").value = produk.nama;
+            document.getElementById("manage-kategori").value = produk.kategori;
+            document.getElementById("manage-varian").value = (produk.varian || []).join(", ");
+            document.getElementById("manage-harga-real").value = produk.hargaReal;
+            document.getElementById("manage-harga-promo").value = produk.hargaPromo;
+            document.getElementById("manage-rating").value = produk.rating || "5.0";
+            document.getElementById("manage-jumlah-ulasan").value = produk.jumlahUlasan !== undefined ? produk.jumlahUlasan : 209;
+            document.getElementById("manage-foto-ulasan").value = produk.fotoUlasan !== undefined ? produk.fotoUlasan : 32;
+            document.getElementById("manage-terjual").value = produk.terjual || "Terjual 12 rb+";
+            document.getElementById("manage-gambar").value = produk.gambar;
+            document.getElementById("manage-deskripsi").value = produk.deskripsi || "";
+            previewGambarManage(produk.gambar);
+
+            document.getElementById("form-produk-title").innerHTML = `<i class="fa-solid fa-pen-to-square text-amber-500"></i><span>Edit Produk #${produk.id}</span>`;
+            document.getElementById("edit-mode-badge").classList.remove("hidden");
+            document.getElementById("btn-batal-edit").classList.remove("hidden");
+            document.getElementById("btn-simpan-produk-text").innerText = "Simpan Perubahan";
+
+            const scrollArea = document.getElementById("manage-scroll-area");
+            const formCard = document.getElementById("manage-form-card");
+            const namaInput = document.getElementById("manage-nama");
+
+            if (scrollArea) {
+                scrollArea.scrollTo({ top: 0, behavior: "smooth" });
+            }
+            if (formCard) {
+                formCard.scrollIntoView({ behavior: "smooth", block: "start" });
+                formCard.classList.add("ring-2", "ring-amber-400");
+                setTimeout(() => formCard.classList.remove("ring-2", "ring-amber-400"), 1500);
+            }
+            if (namaInput) {
+                setTimeout(() => namaInput.focus(), 200);
+            }
+            tampilkanNotifikasi(`Mengedit: ${produk.nama}`);
+        }
+
+        function simpanProdukKelola() {
+            const idEdit = document.getElementById("manage-id").value;
+            const nama = document.getElementById("manage-nama").value.trim();
+            const kategori = document.getElementById("manage-kategori").value;
+            const varianRaw = document.getElementById("manage-varian").value.trim();
+            const hargaReal = parseInt(document.getElementById("manage-harga-real").value, 10);
+            const hargaPromo = parseInt(document.getElementById("manage-harga-promo").value, 10);
+            const ratingVal = document.getElementById("manage-rating").value.trim() || "5.0";
+            const jumlahUlasanVal = parseInt(document.getElementById("manage-jumlah-ulasan").value, 10);
+            const fotoUlasanVal = parseInt(document.getElementById("manage-foto-ulasan").value, 10);
+            const terjualVal = document.getElementById("manage-terjual").value.trim() || "Terjual 10 rb+";
+            const gambar = document.getElementById("manage-gambar").value.trim();
+            const deskripsiInput = document.getElementById("manage-deskripsi").value.trim();
+
+            if (!nama || isNaN(hargaReal) || isNaN(hargaPromo) || !gambar) {
+                tampilkanNotifikasi("Lengkapi Nama, Harga Normal, Harga Promo & Link Foto!");
+                return;
+            }
+
+            const jumlahUlasanFinal = !isNaN(jumlahUlasanVal) ? jumlahUlasanVal : 209;
+            const fotoUlasanFinal = !isNaN(fotoUlasanVal) ? fotoUlasanVal : 32;
+
+            const varianArr = varianRaw
+                ? varianRaw.split(",").map(v => v.trim()).filter(Boolean)
+                : ["Original"];
+
+            const deskripsiFinal = deskripsiInput || `${nama} koleksi resmi EVERBEST Official Store. Material premium original lengkap dengan box, dustbag, dan garansi resmi 100%.`;
+
+            if (idEdit) {
+                const idx = produkList.findIndex(p => p.id === parseInt(idEdit, 10));
+                if (idx !== -1) {
+                    produkList[idx] = {
+                        ...produkList[idx],
+                        nama,
+                        kategori,
+                        varian: varianArr,
+                        hargaReal,
+                        hargaPromo,
+                        rating: ratingVal,
+                        jumlahUlasan: jumlahUlasanFinal,
+                        fotoUlasan: fotoUlasanFinal,
+                        terjual: terjualVal,
+                        gambar,
+                        deskripsi: deskripsiFinal
+                    };
+                    const tersimpan = simpanProdukPermanen();
+                    tampilkanNotifikasi(tersimpan ? "Perubahan produk tersimpan permanen!" : "Perubahan produk berhasil disimpan!");
+                }
+            } else {
+                const maxId = produkList.reduce((max, p) => Math.max(max, p.id), 0);
+                produkList.unshift({
+                    id: maxId + 1,
+                    kategori,
+                    nama,
+                    kota: "Jakarta Selatan",
+                    hargaReal,
+                    hargaPromo,
+                    rating: ratingVal,
+                    jumlahUlasan: jumlahUlasanFinal,
+                    fotoUlasan: fotoUlasanFinal,
+                    terjualNum: 16000,
+                    terjual: terjualVal,
+                    varian: varianArr,
+                    deskripsi: deskripsiFinal,
+                    gambar,
+                    wishlist: false
+                });
+                const tersimpan = simpanProdukPermanen();
+                tampilkanNotifikasi(tersimpan ? "Produk baru tersimpan permanen di toko!" : "Produk baru berhasil ditambahkan!");
+            }
+
+            resetFormProduk();
+            renderProduk();
+            renderDaftarKelolaProduk(document.getElementById("manage-search").value || "");
+        }
+
+        function hapusProdukToko(id) {
+            const idx = produkList.findIndex(p => p.id === id);
+            if (idx === -1) return;
+            const namaHapus = produkList[idx].nama;
+            produkList.splice(idx, 1);
+
+            if (document.getElementById("manage-id").value === String(id)) {
+                resetFormProduk();
+            }
+
+            simpanProdukPermanen();
+            renderProduk();
+            renderDaftarKelolaProduk(document.getElementById("manage-search").value || "");
+            tampilkanNotifikasi(`Produk "${namaHapus}" dihapus permanen`);
+        }
+
+        function renderDaftarKelolaProduk(keyword = "") {
+            const container = document.getElementById("manage-product-list");
+            const countEl = document.getElementById("manage-total-count");
+            if (!container) return;
+
+            if (countEl) countEl.innerText = produkList.length;
+
+            const filtered = produkList.filter(p =>
+                p.nama.toLowerCase().includes(keyword.toLowerCase()) ||
+                p.kategori.toLowerCase().includes(keyword.toLowerCase())
+            );
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<p class="text-xs text-gray-400 text-center py-4">Produk tidak ditemukan.</p>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => `
+                <div class="py-2.5 flex items-center justify-between gap-2.5">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <img src="${item.gambar}" alt="${item.nama}"
+                             onerror="this.src='https://placehold.co/80x80/f3f4f6/6b7280?text=EVB'"
+                             class="w-11 h-11 rounded-lg object-cover bg-gray-100 border border-gray-200 shrink-0">
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold text-gray-900 truncate">${item.nama}</p>
+                            <div class="flex items-center gap-1.5 mt-0.5">
+                                <span class="text-[11px] font-extrabold tokped-text-green">${formatRupiah(item.hargaPromo)}</span>
+                                <span class="text-[10px] text-gray-400 harga-coret">${formatRupiah(item.hargaReal)}</span>
+                            </div>
+                            <span class="text-[10px] text-gray-400 block truncate">${item.kategori}</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="pilihProdukUntukEdit(${item.id})"
+                                class="px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-700 font-bold text-[11px] active:scale-95 transition">
+                            Edit
+                        </button>
+                        <button onclick="hapusProdukToko(${item.id})"
+                                class="w-7 h-7 rounded-lg bg-red-50 border border-red-200 text-red-600 flex items-center justify-center text-[11px] active:scale-95 transition" title="Hapus Produk">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function klaimVoucher(id, nominal) {
+            voucherDiskon = nominal;
+            const btn = document.getElementById("voucher-" + id);
+            btn.innerText = "Dipakai";
+            btn.classList.add("opacity-75");
+            tampilkanNotifikasi(`Voucher potongan ${formatRupiah(nominal)} berhasil diklaim!`);
+        }
+
+        // Wishlist
+        function toggleWishlist(id) {
+            const produk = produkList.find(p => p.id === id);
+            if (produk) {
+                produk.wishlist = !produk.wishlist;
+                renderProduk();
+                const totalWish = produkList.filter(p => p.wishlist).length;
+                const badge = document.getElementById("wishlist-badge");
+                if (totalWish > 0) {
+                    badge.innerText = totalWish;
+                    badge.classList.remove("hidden");
+                } else {
+                    badge.classList.add("hidden");
+                }
+                tampilkanNotifikasi(produk.wishlist ? "Disimpan ke Wishlist" : "Dihapus dari Wishlist");
+            }
+        }
+
+        function bukaWishlistModal() {
+            const favorit = produkList.filter(p => p.wishlist);
+            if (favorit.length === 0) {
+                tampilkanNotifikasi("Wishlist masih kosong. Klik ikon hati pada produk!");
+                return;
+            }
+            const container = document.getElementById("product-grid");
+            tampilkanNotifikasi(`Menampilkan ${favorit.length} produk favorit Anda`);
+            kataKunciCari = "";
+            kategoriAktif = "SEMUA";
+            container.innerHTML = favorit.map(item => {
+                return `
+                <article class="bg-white rounded-xl border border-red-200 shadow-xs overflow-hidden flex flex-col justify-between">
+                    <div onclick="bukaDetailProduk(${item.id})" class="p-2.5 cursor-pointer">
+                        <img src="${item.gambar}" class="w-full aspect-square object-cover rounded-lg mb-2">
+                        <h3 class="text-xs font-bold text-gray-800 line-clamp-2">${item.nama}</h3>
+                        <p class="text-sm font-extrabold text-gray-900 mt-1">${formatRupiah(item.hargaPromo)}</p>
+                        <span class="text-[11px] text-gray-400 harga-coret">${formatRupiah(item.hargaReal)}</span>
+                    </div>
+                    <div class="p-2.5 pt-0 flex gap-1.5">
+                        <button onclick="tambahKeranjang(${item.id}, '${item.varian[0]}')" class="flex-1 py-1.5 rounded-lg tokped-green text-white text-xs font-bold">+ Keranjang</button>
+                        <button onclick="toggleWishlist(${item.id}); renderProduk();" class="px-2.5 py-1.5 rounded-lg border border-gray-200 text-red-500 text-xs"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </article>`;
+            }).join("");
+        }
+
+        // Detail Produk Full Screen
+        function bukaDetailProduk(id, dariMenu = "TOKO") {
+            const produk = produkList.find(p => p.id === id);
+            if (!produk) return;
+            produkDetailAktif = produk;
+            asalBukaDetail = dariMenu;
+
+            const diskon = Math.round(((produk.hargaReal - produk.hargaPromo) / produk.hargaReal) * 100);
+            varianDipilihSementara = produk.varian[0];
+
+            document.getElementById("detail-img").src = produk.gambar;
+            document.getElementById("detail-badge").innerText = `HEMAT ${diskon}%`;
+            document.getElementById("detail-diskon-tag").innerText = `-${diskon}%`;
+            document.getElementById("detail-harga-promo").innerText = formatRupiah(produk.hargaPromo);
+            document.getElementById("detail-harga-real").innerText = formatRupiah(produk.hargaReal);
+            document.getElementById("detail-nama").innerText = produk.nama;
+            document.getElementById("detail-terjual").innerText = produk.terjual;
+            document.getElementById("detail-rating").innerText = produk.rating;
+            document.getElementById("detail-jumlah-ulasan").innerText = `(${produk.jumlahUlasan !== undefined ? produk.jumlahUlasan : 209})`;
+            document.getElementById("detail-foto-ulasan").innerText = `${produk.fotoUlasan !== undefined ? produk.fotoUlasan : 32} foto ulasan`;
+            document.getElementById("detail-review-score").innerText = produk.rating;
+            document.getElementById("detail-kategori").innerText = produk.kategori;
+            document.getElementById("detail-deskripsi").innerText = produk.deskripsi;
+            document.getElementById("varian-terpilih-label").innerText = varianDipilihSementara;
+
+            renderKomentarOtomatis(produk);
+            renderRekomendasiDetail(produk.id);
+
+            const varianContainer = document.getElementById("detail-varian-list");
+            if (varianContainer) {
+                varianContainer.innerHTML = produk.varian.map((v, idx) => `
+                    <button onclick="pilihVarianDetail(this, '${v}')"
+                            class="varian-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition ${idx === 0 ? 'bg-green-50 tokped-border-green tokped-text-green' : 'bg-white border-gray-300 text-gray-700'}">
+                        ${v}
+                    </button>
+                `).join("");
+            }
+
+            const btnKeranjang = document.getElementById("detail-btn-keranjang");
+            if (btnKeranjang) {
+                btnKeranjang.onclick = () => tambahKeranjang(produk.id, varianDipilihSementara);
+            }
+
+            const btnBeliLangsung = document.getElementById("detail-btn-beli-langsung");
+            if (btnBeliLangsung) {
+                btnBeliLangsung.onclick = () => {
+                    tambahKeranjang(produk.id, varianDipilihSementara);
+                    tutupDetailModalLangsung();
+                    bukaKeranjang();
+                };
+            }
+
+            const btnWa = document.getElementById("detail-btn-wa");
+            if (btnWa) {
+                btnWa.href = `https://wa.me/6285821931604?text=Halo%20Admin%20EVERBEST,%20saya%20mau%20tanya%20produk%20${encodeURIComponent(produk.nama)}`;
+            }
+
+            mulaiIntervalKomentarOtomatis();
+            const modal = document.getElementById("detail-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            window.open(`https://wa.me/6285821931604?text=${pesan}`, "_blank");
+        }
+
+        function renderRekomendasiDetail(currentId) {
+            const container = document.getElementById("detail-rekomendasi-grid");
+            if (!container) return;
+
+            const rekomendasi = produkList.filter(p => p.id !== currentId).slice(0, 6);
+            container.innerHTML = rekomendasi.map(item => {
+                const diskon = Math.round(((item.hargaReal - item.hargaPromo) / item.hargaReal) * 100);
+                return `
+                <div onclick="bukaDetailProduk(${item.id}, asalBukaDetail)" class="border border-gray-200 rounded-xl overflow-hidden bg-white cursor-pointer active:scale-95 transition">
+                    <div class="relative aspect-square bg-gray-100">
+                        <img src="${item.gambar}" alt="${item.nama}" class="w-full h-full object-cover">
+                        <span class="absolute bottom-0 left-0 bg-[#00AA5B] text-white text-[9px] font-bold px-1.5 py-0.5 rounded-tr-md">Bebas Ongkir</span>
+                    </div>
+                    <div class="p-2">
+                        <p class="text-[11px] font-medium text-gray-800 line-clamp-2 leading-snug min-h-[30px]">${item.nama}</p>
+                        <p class="text-xs font-extrabold text-gray-900 mt-1">${formatRupiah(item.hargaPromo)}</p>
+                        <div class="flex items-center gap-1 mt-0.5">
+                            <span class="bg-red-100 text-red-600 text-[9px] font-extrabold px-1 rounded">${diskon}%</span>
+                            <span class="text-[10px] text-gray-400 harga-coret">${formatRupiah(item.hargaReal)}</span>
+                        </div>
+                    </div>
+                </div>`;
+            }).join("");
+        }
+
+        function renderKomentarOtomatis(produk) {
+            const container = document.getElementById("detail-komentar-list");
+            const v1 = produk.varian[0] || "Original";
+            const v2 = produk.varian[1] || v1;
+
+            const daftarKomentar = [
+                {
+                    nama: "Bella Saphira",
+                    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80",
+                    fotoTesti: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=300&q=80",
+                    waktu: "Baru saja",
+                    varian: v1,
+                    teks: "Tasnya mungil tapi muat HP pro max, dompet lipat sama lipstik. Tali rantainya kokoh."
+                },
+                {
+                    nama: "Dian Permata",
+                    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=100&q=80",
+                    fotoTesti: "https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=300&q=80",
+                    waktu: "1 menit lalu",
+                    varian: v2,
+                    teks: "Beliin buat kado suami, kulitnya halus dan keliatannya mahal banget. Box aman pake bubble wrap tebel."
+                },
+                {
+                    nama: "Intan Kusuma",
+                    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+                    fotoTesti: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=300&q=80",
+                    waktu: "3 menit lalu",
+                    varian: v1,
+                    teks: "Sandal Everbest andalan sehari-hari, solnya anti slip dan motif monogramnya elegan."
+                }
+            ];
+
+            const komentarTambahan = produk.komentarUser || [];
+            const semuaKomentar = [...komentarTambahan, ...daftarKomentar].slice(0, 5);
+
+            container.innerHTML = semuaKomentar.map((k, index) => `
+                <div class="${index > 0 ? 'pt-3' : ''} flex items-start gap-2.5 transition-all duration-300">
+                    <img src="${k.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&q=80'}"
+                         alt="${k.nama}"
+                         onerror="this.src='https://placehold.co/80x80/00AA5B/ffffff?text=${k.nama.charAt(0)}'"
+                         class="w-9 h-9 rounded-full object-cover border border-gray-200 shadow-2xs shrink-0 mt-0.5">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-1">
+                            <p class="text-xs font-bold text-gray-900 truncate">${k.nama}</p>
+                            <span class="text-[10px] tokped-text-green font-semibold shrink-0">
+                                <i class="fa-solid fa-circle-check mr-0.5"></i>${k.waktu}
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-1.5 mt-0.5">
+                            <div class="flex items-center gap-0.5 text-amber-400 text-[10px]">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-[10px] text-gray-400">• Varian: ${k.varian}</span>
+                        </div>
+                        <p class="text-xs text-gray-700 mt-1.5 leading-relaxed">${k.teks}</p>
+                        <div class="mt-2 flex items-center gap-2">
+                            <img src="${k.fotoTesti || 'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=300&q=80'}"
+                                 alt="Foto Packing Barang Sampai"
+                                 onerror="this.src='https://placehold.co/120x120/f3f4f6/6b7280?text=Paket+Aman'"
+                                 class="w-14 h-14 rounded-lg object-cover border border-gray-200 shadow-2xs">
+                            <span class="text-[10px] text-gray-400 italic">Foto packing & paket diterima</span>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function mulaiIntervalKomentarOtomatis() {
+            hentikanIntervalKomentarOtomatis();
+            intervalKomentarAuto = setInterval(() => {
+                if (!produkDetailAktif) return;
+
+                const dataBaru = bankKomentarOtomatis[indexKomentarAuto % bankKomentarOtomatis.length];
+                indexKomentarAuto++;
+
+                if (!produkDetailAktif.komentarUser) {
+                    produkDetailAktif.komentarUser = [];
+                }
+
+                const varianAcak = produkDetailAktif.varian[indexKomentarAuto % produkDetailAktif.varian.length] || "Original";
+
+                produkDetailAktif.komentarUser.unshift({
+                    nama: dataBaru.nama,
+                    avatar: dataBaru.avatar,
+                    fotoTesti: dataBaru.fotoTesti,
+                    waktu: "Baru saja",
+                    varian: varianAcak,
+                    teks: dataBaru.teks
+                });
+
+                if (produkDetailAktif.komentarUser.length > 5) {
+                    produkDetailAktif.komentarUser = produkDetailAktif.komentarUser.slice(0, 5);
+                }
+
+                renderKomentarOtomatis(produkDetailAktif);
+            }, 5000);
+        }
+
+        function hentikanIntervalKomentarOtomatis() {
+            if (intervalKomentarAuto) {
+                clearInterval(intervalKomentarAuto);
+                intervalKomentarAuto = null;
+            }
+        }
+
+        function kirimKomentarProduk() {
+            const input = document.getElementById("input-komentar-baru");
+            const teks = input.value.trim();
+            if (!teks || !produkDetailAktif) {
+                tampilkanNotifikasi("Tulis ulasan terlebih dahulu ya Kak!");
+                return;
+            }
+            if (!produkDetailAktif.komentarUser) {
+                produkDetailAktif.komentarUser = [];
+            }
+            produkDetailAktif.komentarUser.unshift({
+                nama: "Pembeli Terverifikasi",
+                avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&q=80",
+                waktu: "Baru saja",
+                varian: varianDipilihSementara,
+                teks: teks
+            });
+            input.value = "";
+            renderKomentarOtomatis(produkDetailAktif);
+            tampilkanNotifikasi("Terima kasih! Ulasan barang sampai berhasil dikirim");
+        }
+
+        function pilihVarianDetail(btnEl, namaVarian) {
+            varianDipilihSementara = namaVarian;
+            document.getElementById("varian-terpilih-label").innerText = namaVarian;
+            document.querySelectorAll(".varian-btn").forEach(b => {
+                b.className = "varian-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition bg-white border-gray-300 text-gray-700";
+            });
+            btnEl.className = "varian-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition bg-green-50 tokped-border-green tokped-text-green";
+        }
+
+        function tutupDetailModalLangsung() {
+            hentikanIntervalKomentarOtomatis();
+            const modal = document.getElementById("detail-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function tutupDetailModal() {
+            tutupDetailModalLangsung();
+            if (asalBukaDetail === "KERANJANG") {
+                bukaKeranjang();
+            }
+        }
+
+        // Keranjang Belanja
+        function tambahKeranjang(id, varian = "Default") {
+            const produk = produkList.find(p => p.id === id);
+            if (!produk) return;
+
+            const keyUnik = `${id}-${varian}`;
+            const existing = keranjang.find(item => item.keyUnik === keyUnik);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                keranjang.push({ ...produk, keyUnik, varianDipilih: varian, qty: 1 });
+            }
+
+            updateBadgeKeranjang();
+            tampilkanNotifikasi(`Ditambahkan ke keranjang (${varian})`);
+        }
+
+        function updateBadgeKeranjang() {
+            const totalQty = keranjang.reduce((sum, item) => sum + item.qty, 0);
+            const badges = [
+                document.getElementById("cart-badge"),
+                document.getElementById("detail-cart-badge")
+            ];
+            badges.forEach(badge => {
+                if (!badge) return;
+                badge.innerText = totalQty;
+                if (totalQty > 0) {
+                    badge.classList.remove("hidden");
+                    badge.classList.add("flex");
+                } else {
+                    badge.classList.add("hidden");
+                    badge.classList.remove("flex");
+                }
+            });
+        }
+
+        function bukaKeranjang() {
+            const modal = document.getElementById("cart-modal");
+            const listContainer = document.getElementById("cart-items");
+            const totalEl = document.getElementById("cart-total");
+            const hematEl = document.getElementById("cart-total-hemat");
+            const countEl = document.getElementById("cart-checkout-count");
+            const voucherBox = document.getElementById("cart-voucher-info");
+
+            if (keranjang.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="bg-white rounded-xl p-10 text-center border border-gray-200 mt-4">
+                        <div class="w-16 h-16 rounded-full bg-green-50 flex items-center justify-center tokped-text-green mx-auto mb-3">
+                            <i class="fa-solid fa-cart-shopping text-2xl"></i>
+                        </div>
+                        <p class="font-extrabold text-gray-900 text-sm">Wah, keranjang belanjamu kosong</p>
+                        <p class="text-xs text-gray-500 mt-1 mb-4">Yuk, isi dengan tas & sepatu promo pilihanmu!</p>
+                        <button onclick="tutupKeranjang()" class="px-5 py-2.5 rounded-lg tokped-green text-white text-xs font-bold shadow-xs">
+                            Mulai Belanja
+                        </button>
+                    </div>
+                `;
+                totalEl.innerText = "Rp0";
+                hematEl.innerText = "";
+                countEl.innerText = "0";
+                voucherBox.classList.add("hidden");
+            } else {
+                let subtotal = 0;
+                let totalHemat = 0;
+                let totalBarang = 0;
+
+                listContainer.innerHTML = keranjang.map(item => {
+                    const sub = item.hargaPromo * item.qty;
+                    const selisih = (item.hargaReal - item.hargaPromo) * item.qty;
+                    subtotal += sub;
+                    totalHemat += selisih;
+                    totalBarang += item.qty;
+
+                    return `
+                        <div class="bg-white border border-gray-200 rounded-xl p-3 flex gap-3">
+                            <img onclick="tutupKeranjang(); bukaDetailProduk(${item.id}, 'KERANJANG')" src="${item.gambar}" alt="${item.nama}" class="w-20 h-20 rounded-lg object-cover bg-gray-100 shrink-0 cursor-pointer active:scale-95 transition">
+                            <div class="flex-1 min-w-0">
+                                <p onclick="tutupKeranjang(); bukaDetailProduk(${item.id}, 'KERANJANG')" class="font-bold text-gray-900 text-xs truncate cursor-pointer hover:text-[#00AA5B]">${item.nama}</p>
+                                <span class="inline-block bg-gray-100 text-gray-600 text-[10px] font-semibold px-2 py-0.5 rounded mt-1">
+                                    Varian: ${item.varianDipilih}
+                                </span>
+                                <div class="flex items-center gap-1.5 mt-1.5">
+                                    <span class="text-sm font-extrabold text-gray-900">${formatRupiah(item.hargaPromo)}</span>
+                                    <span class="text-[11px] text-gray-400 harga-coret">${formatRupiah(item.hargaReal)}</span>
+                                </div>
+                                <div class="flex items-center justify-between mt-2.5">
+                                    <button onclick="hapusItemKeranjang('${item.keyUnik}')" class="text-gray-400 hover:text-red-500 text-xs">
+                                        <i class="fa-regular fa-trash-can"></i>
+                                    </button>
+                                    <div class="flex items-center border border-gray-300 rounded-lg overflow-hidden">
+                                        <button onclick="ubahQtyKeranjang('${item.keyUnik}', -1)" class="w-7 h-6 flex items-center justify-center text-gray-600 hover:bg-gray-100 font-bold text-xs">-</button>
+                                        <span class="px-2.5 text-xs font-extrabold text-gray-900">${item.qty}</span>
+                                        <button onclick="ubahQtyKeranjang('${item.keyUnik}', 1)" class="w-7 h-6 flex items-center justify-center tokped-text-green hover:bg-green-50 font-bold text-xs">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+
+                let potonganVoucher = 0;
+                if (voucherDiskon > 0 && subtotal >= 300000) {
+                    potonganVoucher = voucherDiskon;
+                    voucherBox.classList.remove("hidden");
+                    document.getElementById("cart-voucher-nominal").innerText = `-${formatRupiah(potonganVoucher)}`;
+                } else {
+                    voucherBox.classList.add("hidden");
+                }
+
+                const totalAkhir = Math.max(0, subtotal - potonganVoucher);
+                totalEl.innerText = formatRupiah(totalAkhir);
+                hematEl.innerText = `Total hemat ${formatRupiah(totalHemat + potonganVoucher)}`;
+                countEl.innerText = totalBarang;
+            }
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function ubahQtyKeranjang(keyUnik, delta) {
+            const item = keranjang.find(i => i.keyUnik === keyUnik);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                keranjang = keranjang.filter(i => i.keyUnik !== keyUnik);
+            }
+            updateBadgeKeranjang();
+            bukaKeranjang();
+        }
+
+        function hapusItemKeranjang(keyUnik) {
+            keranjang = keranjang.filter(item => item.keyUnik !== keyUnik);
+            updateBadgeKeranjang();
+            bukaKeranjang();
+        }
+
+        function kosongkanKeranjang() {
+            if (keranjang.length === 0) return;
+            keranjang = [];
+            updateBadgeKeranjang();
+            bukaKeranjang();
+            tampilkanNotifikasi("Keranjang dikosongkan");
+        }
+
+        function tutupKeranjang() {
+            const modal = document.getElementById("cart-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        // Halaman Checkout
+        function bukaCheckout() {
+            if (keranjang.length === 0) {
+                tampilkanNotifikasi("Pilih produk terlebih dahulu ya Kak!");
+                return;
+            }
+            hitungTotalCheckout();
+            const modal = document.getElementById("checkout-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function tutupCheckout() {
+            const modal = document.getElementById("checkout-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function hitungTotalCheckout() {
+            const subtotal = keranjang.reduce((sum, item) => sum + (item.hargaPromo * item.qty), 0);
+            const ongkir = parseInt(document.getElementById("select-kurir").value || "0", 10);
+            const diskon = (voucherDiskon > 0 && subtotal >= 300000) ? voucherDiskon : 0;
+            const grandTotal = Math.max(0, subtotal + ongkir - diskon);
+
+            document.getElementById("co-subtotal").innerText = formatRupiah(subtotal);
+            document.getElementById("co-ongkir").innerText = formatRupiah(ongkir);
+            document.getElementById("co-diskon").innerText = `-${formatRupiah(diskon)}`;
+            document.getElementById("co-grandtotal").innerText = formatRupiah(grandTotal);
+        }
+
+        function prosesPesananWA() {
+            const nama = document.getElementById("input-nama").value.trim();
+            const hp = document.getElementById("input-hp").value.trim();
+            const alamat = document.getElementById("input-alamat").value.trim();
+            const kurirSelect = document.getElementById("select-kurir");
+            const kurirText = kurirSelect.options[kurirSelect.selectedIndex].text;
+            const pembayaran = document.getElementById("select-pembayaran").value;
+
+            if (!nama || !hp || !alamat) {
+                tampilkanNotifikasi("Mohon lengkapi Nama, No HP, dan Alamat ya Kak!");
+                return;
+            }
+
+            const subtotal = keranjang.reduce((sum, item) => sum + (item.hargaPromo * item.qty), 0);
+            const ongkir = parseInt(kurirSelect.value || "0", 10);
+            const diskon = (voucherDiskon > 0 && subtotal >= 300000) ? voucherDiskon : 0;
+            const grandTotal = Math.max(0, subtotal + ongkir - diskon);
+
+            let pesan = `*PESANAN BARU - EVERBEST OFFICIAL STORE*%0A%0A`;
+            pesan += `*Data Penerima:*%0A`;
+            pesan += `Nama: ${encodeURIComponent(nama)}%0A`;
+            pesan += `No HP: ${encodeURIComponent(hp)}%0A`;
+            pesan += `Alamat: ${encodeURIComponent(alamat)}%0A%0A`;
+            pesan += `*Daftar Produk:*%0A`;
+
+            keranjang.forEach((item, idx) => {
+                pesan += `${idx + 1}. ${encodeURIComponent(item.nama)} [Varian: ${encodeURIComponent(item.varianDipilih)}] (${item.qty}x) = ${formatRupiah(item.hargaPromo * item.qty)}%0A`;
+            });
+
+            pesan += `%0A*Pengiriman:* ${encodeURIComponent(kurirText)}%0A`;
+            pesan += `*Pembayaran:* ${encodeURIComponent(pembayaran)}%0A`;
+            if (diskon > 0) {
+                pesan += `*Voucher Diskon:* -${formatRupiah(diskon)}%0A`;
+            }
+            pesan += `*TOTAL TAGIHAN: ${formatRupiah(grandTotal)}*`;
+
+            window.open(`https://wa.me/6285821931604?text=${pesan}`, "_blank");
+        }
+
+        // Notifikasi Toast
+        let toastTimeout;
+        function tampilkanNotifikasi(teks) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toast-message").innerText = teks;
+            toast.classList.remove("opacity-0");
+            toast.classList.add("opacity-100");
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove("opacity-100");
+                toast.classList.add("opacity-0");
+            }, 2200);
+        }
+
+        // Hitung Mundur Waktu Berjalan Terus
+        let sisaDetikPromo = (20 * 3600) + (34 * 60) + 12;
+        function jalankanCountdownPromo() {
+            setInterval(() => {
+                if (sisaDetikPromo <= 0) {
+                    sisaDetikPromo = (20 * 3600) + (34 * 60) + 12;
+                } else {
+                    sisaDetikPromo--;
+                }
+                const jam = String(Math.floor(sisaDetikPromo / 3600)).padStart(2, "0");
+                const menit = String(Math.floor((sisaDetikPromo % 3600) / 60)).padStart(2, "0");
+                const detik = String(sisaDetikPromo % 60).padStart(2, "0");
+                const formatWaktu = `${jam}:${menit}:${detik}`;
+
+                document.querySelectorAll(".live-countdown-timer").forEach(el => {
+                    el.innerText = formatWaktu;
+                });
+            }, 1000);
+        }
+
+        renderProduk();
+        jalankanCountdownPromo();
+    </script>
+</body>
+</html>
