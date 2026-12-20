@@ -5,7 +5,7 @@ window.PRODUK_BARU = [
     {
         id: 121,
         kategori: "SEPATU EVERBEST",
-        nama: "Everbest High Heels T-Strap",
+        nama: "tas baru bangun T-Strap",
         kota: "Jakarta Selatan",
         hargaReal: 950000,
         hargaPromo: 365000,
