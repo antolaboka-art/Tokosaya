@@ -1,4 +1,6 @@
 // DATABASE PERMANEN - TOKO EVERBEST
+// Ini saja yang kakak edit kalau mau tambah produk.
+
 window.PRODUK_BARU = [
     {
         id: 121,
@@ -13,13 +15,13 @@ window.PRODUK_BARU = [
         varian: ["Kuning", "Putih", "Pink", "Hitam"],
         jumlahUlasan: 209,
         fotoUlasan: 32,
-        deskripsi: "Sepatu High Heels Everbest model T-Strap, hak tinggi, bahan glossy premium.",
+        deskripsi: "Sepatu High Heels Everbest model T-Strap, hak tinggi, bahan glossy premium, nyaman dipakai, tersedia warna Kuning, Putih, Pink, Hitam.",
         gambar: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797674336/5074f8b94c5d35251bc5658e8a021b7f.webp",
         wishlist: false
     },
     {
         id: 122,
-        kategori: "SEPATU EVERBEST",
+        kategori: "BOLA EVERBEST",
         nama: "Bola Everb est",
         kota: "Jakarta Selatan",
         hargaReal: 950000,
