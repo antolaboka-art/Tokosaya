@@ -721,28 +721,12 @@
         </div>
     </div>
 
+    <script src="database.js"></script>
     <script>
         // Data Lengkap Produk Official Store (120 Produk)
         const produkList = [
-          {
-    id: 121,
-    kategori: "SEPATU EVERBEST",
-    nama: "Everbest High Heels T-Strap",
-    kota: "Jakarta Selatan",
-    hargaReal: 950000,
-    hargaPromo: 365000,
-    rating: "5.0",
-    terjualNum: 12000,
-    terjual: "Terjual 12 rb+",
-    varian: ["Kuning", "Putih", "Pink", "Hitam"],
-    jumlahUlasan: 209,
-    fotoUlasan: 32,
-    deskripsi: "Sepatu High Heels Everbest model T-Strap, hak tinggi, bahan glossy premium, nyaman dipakai, tersedia warna Kuning, Putih, Pink, Hitam.",
-    gambar: "https://res.cloudinary.com/atj3tcu7/image/upload/v1797674336/5074f8b94c5d35251bc5658e8a021b7f.webp",
-    wishlist: false
-},
-{         
-           id: 1,
+            {
+                id: 1,
                 kategori: "TAS EVERBEST",
                 nama: "Everbest Lizard Doctor Bag Original",
                 kota: "Jakarta Selatan",
@@ -1265,7 +1249,14 @@
                 wishlist: false
             });
         });
-
+// DATABASE PERMANEN dari database.js
+if (window.PRODUK_BARU && Array.isArray(window.PRODUK_BARU)) {
+    window.PRODUK_BARU.slice().reverse().forEach(function(item){
+        if (!produkList.some(function(p){ return p.id === item.id; })) {
+            produkList.unshift(item);
+        }
+    });
+}
         // Lengkapi variasi jumlahUlasan & fotoUlasan untuk seluruh produk lainnya (ID 1 - 75) agar unik & tidak seragam
         produkList.forEach((p, idx) => {
             if (p.jumlahUlasan === undefined) {
@@ -1277,7 +1268,7 @@
         });
 
         // Penyimpanan Permanen di Browser (localStorage)
-        const STORAGE_KEY_PRODUK = "everbest_official_produk_v2";
+        const STORAGE_KEY_PRODUK = "everbest_official_produk_v3";
 
         function muatProdukPermanen() {
             try {
